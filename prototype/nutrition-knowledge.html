@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>营养知识</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        .phone-container {
+            width: 393px;
+            height: 852px;
+            margin: 20px auto;
+            background: #000;
+            border-radius: 40px;
+            padding: 8px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .phone-frame {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+        }
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #f5f5f5;
+            overflow-y: auto;
+            position: relative;
+        }
+        .banner-container {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            overflow: hidden;
+        }
+        .banner-slides {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .banner-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .banner-slide.active {
+            opacity: 1;
+        }
+        .banner-content {
+            text-align: center;
+            color: white;
+        }
+        .banner-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .banner-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .banner-desc {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .banner-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+        .banner-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .banner-dot.active {
+            background: white;
+        }
+        .back-btn {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 14px;
+            color: white;
+            cursor: pointer;
+            z-index: 10;
+        }
+        .content {
+            padding: 20px;
+        }
+        .intro-card {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid #2196f3;
+            text-align: center;
+        }
+        .intro-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #2196f3, #1976d2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: white;
+            margin: 0 auto 20px;
+            box-shadow: 0 6px 20px rgba(33, 150, 243, 0.3);
+        }
+        .intro-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .intro-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-icon {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+        }
+        .nutrient-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .nutrient-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .nutrient-card:hover {
+            transform: translateY(-2px);
+        }
+        .nutrient-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .nutrient-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .nutrient-desc {
+            font-size: 12px;
+            color: #666;
+        }
+        .benefit-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        .benefit-icon {
+            width: 40px;
+            height: 40px;
+            background: #e8f5e8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #66bb6a;
+            flex-shrink: 0;
+        }
+        .benefit-content {
+            flex: 1;
+        }
+        .benefit-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 3px;
+        }
+        .benefit-desc {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+        }
+        .tip-card {
+            background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #9c27b0;
+        }
+        .tip-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #7b1fa2;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tip-content {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+        .pyramid {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .pyramid-level {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .level-1 { background: #ffebee; color: #c62828; }
+        .level-2 { background: #fff3e0; color: #ef6c00; }
+        .level-3 { background: #f3e5f5; color: #7b1fa2; }
+        .level-4 { background: #e8f5e8; color: #2e7d32; }
+        .level-5 { background: #e3f2fd; color: #1565c0; }
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            padding: 10px 0;
+        }
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            color: #999;
+            font-size: 12px;
+        }
+        .nav-item.active {
+            color: #66bb6a;
+        }
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <div class="phone-frame">
+            <div class="phone-screen">
+                <!-- 轮播图 -->
+                <div class="banner-container">
+                    <div class="banner-slides">
+                        <div class="banner-slide active">
+                            <div class="banner-content">
+                                <div class="banner-icon">💊</div>
+                                <div class="banner-title">营养知识</div>
+                                <div class="banner-desc">科学营养，健康生活</div>
+                            </div>
+                        </div>
+                        <div class="banner-slide">
+                            <div class="banner-content">
+                                <div class="banner-icon">⚖️</div>
+                                <div class="banner-title">营养均衡</div>
+                                <div class="banner-desc">合理搭配，全面营养</div>
+                            </div>
+                        </div>
+                        <div class="banner-slide">
+                            <div class="banner-content">
+                                <div class="banner-icon">🏗️</div>
+                                <div class="banner-title">膳食宝塔</div>
+                                <div class="banner-desc">科学指导，健康饮食</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="banner-dots">
+                        <span class="banner-dot active" onclick="currentSlide(1)"></span>
+                        <span class="banner-dot" onclick="currentSlide(2)"></span>
+                        <span class="banner-dot" onclick="currentSlide(3)"></span>
+                    </div>
+                    <button class="back-btn" onclick="goBack()">← 返回</button>
+                </div>
+
+                <!-- 内容 -->
+                <div class="content">
+
+                    <!-- 主要营养素 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">🧬</div>
+                            主要营养素
+                        </div>
+                        <div class="nutrient-grid">
+                            <div class="nutrient-card">
+                                <div class="nutrient-icon">🥩</div>
+                                <div class="nutrient-name">蛋白质</div>
+                                <div class="nutrient-desc">构成身体组织的基本物质</div>
+                            </div>
+                            <div class="nutrient-card">
+                                <div class="nutrient-icon">🍞</div>
+                                <div class="nutrient-name">碳水化合物</div>
+                                <div class="nutrient-desc">提供身体所需的主要能量</div>
+                            </div>
+                            <div class="nutrient-card">
+                                <div class="nutrient-icon">🥑</div>
+                                <div class="nutrient-name">脂肪</div>
+                                <div class="nutrient-desc">储存能量，保护器官</div>
+                            </div>
+                            <div class="nutrient-card">
+                                <div class="nutrient-icon">🥬</div>
+                                <div class="nutrient-name">维生素</div>
+                                <div class="nutrient-desc">调节生理功能，维持健康</div>
+                            </div>
+                            <div class="nutrient-card">
+                                <div class="nutrient-icon">🧂</div>
+                                <div class="nutrient-name">矿物质</div>
+                                <div class="nutrient-desc">构成骨骼，调节代谢</div>
+                            </div>
+                            <div class="nutrient-card">
+                                <div class="nutrient-icon">💧</div>
+                                <div class="nutrient-name">水分</div>
+                                <div class="nutrient-desc">维持生命活动的基础</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 营养均衡 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">⚖️</div>
+                            营养均衡
+                        </div>
+                        <div class="benefit-list">
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🍽️</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">多样化饮食</div>
+                                    <div class="benefit-desc">每天摄入不同种类的食物，确保营养全面</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">📊</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">适量原则</div>
+                                    <div class="benefit-desc">各种营养素都要适量，避免过量或不足</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">⏰</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">定时定量</div>
+                                    <div class="benefit-desc">规律饮食，避免暴饮暴食</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🌱</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">天然优先</div>
+                                    <div class="benefit-desc">优先选择天然、未加工的食物</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 膳食宝塔 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">🏗️</div>
+                            膳食宝塔
+                        </div>
+                        <div class="pyramid">
+                            <div class="pyramid-level level-1">
+                                <span>🍯</span> 油盐糖 - 最少
+                            </div>
+                            <div class="pyramid-level level-2">
+                                <span>🥛</span> 奶类豆类 - 适量
+                            </div>
+                            <div class="pyramid-level level-3">
+                                <span>🥩</span> 鱼禽蛋肉 - 适量
+                            </div>
+                            <div class="pyramid-level level-4">
+                                <span>🥬</span> 蔬菜水果 - 较多
+                            </div>
+                            <div class="pyramid-level level-5">
+                                <span>🌾</span> 谷薯类 - 最多
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 营养误区 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">⚠️</div>
+                            营养误区
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>❌</span>
+                                误区一：不吃主食减肥
+                            </div>
+                            <div class="tip-content">
+                                主食是碳水化合物的主要来源，完全不吃会导致营养不均衡，影响身体健康。
+                            </div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>❌</span>
+                                误区二：只吃素食
+                            </div>
+                            <div class="tip-content">
+                                纯素食可能导致某些营养素缺乏，如维生素B12、铁、锌等，需要合理搭配。
+                            </div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>❌</span>
+                                误区三：补品万能
+                            </div>
+                            <div class="tip-content">
+                                营养补充剂不能替代正常饮食，过量补充可能对身体造成负担。
+                            </div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>❌</span>
+                                误区四：有机食品营养更高
+                            </div>
+                            <div class="tip-content">
+                                有机食品主要优势在于无农药残留，营养含量与普通食品差异不大。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 健康建议 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">💡</div>
+                            健康建议
+                        </div>
+                        <div class="benefit-list">
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🥗</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">多吃蔬菜水果</div>
+                                    <div class="benefit-desc">每天至少5种不同颜色的蔬菜水果，提供丰富的维生素和矿物质</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🌾</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">选择全谷物</div>
+                                    <div class="benefit-desc">用全麦面包、糙米等替代精制谷物，增加膳食纤维摄入</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🐟</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">适量优质蛋白</div>
+                                    <div class="benefit-desc">选择鱼类、禽肉、豆类等优质蛋白来源，减少红肉摄入</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">💧</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">充足饮水</div>
+                                    <div class="benefit-desc">每天饮用8杯水，保持身体水分平衡，促进新陈代谢</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 底部导航 -->
+                <div class="bottom-nav">
+                    <div class="nav-item">
+                        <div class="nav-icon">🏠</div>
+                        <div>主页</div>
+                    </div>
+                    <div class="nav-item">
+                        <div class="nav-icon">🛒</div>
+                        <div>商城</div>
+                    </div>
+                    <div class="nav-item">
+                        <div class="nav-icon">💬</div>
+                        <div>消息</div>
+                    </div>
+                    <div class="nav-item active">
+                        <div class="nav-icon">👤</div>
+                        <div>我的</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentBanner = 0;
+        const banners = document.querySelectorAll('.banner-slide');
+        const dots = document.querySelectorAll('.banner-dot');
+
+        // 轮播图切换
+        function currentSlide(n) {
+            showSlide(currentBanner = n - 1);
+        }
+
+        function showSlide(n) {
+            // 隐藏所有轮播图
+            banners.forEach(banner => banner.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            // 显示当前轮播图
+            if (n >= banners.length) currentBanner = 0;
+            if (n < 0) currentBanner = banners.length - 1;
+            
+            banners[currentBanner].classList.add('active');
+            dots[currentBanner].classList.add('active');
+        }
+
+        // 自动轮播
+        function autoSlide() {
+            currentBanner++;
+            showSlide(currentBanner);
+        }
+
+        // 启动自动轮播
+        setInterval(autoSlide, 3000);
+
+        function goBack() {
+            window.parent.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

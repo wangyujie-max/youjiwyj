@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>订单确认</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+        }
+        .phone-frame {
+            width: 393px;
+            height: 852px;
+            background: #000;
+            border-radius: 40px;
+            padding: 8px;
+            margin: 20px auto;
+            box-shadow: 0 0 30px rgba(0,0,0,0.3);
+        }
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+        }
+        .status-bar {
+            height: 44px;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .header {
+            background: linear-gradient(135deg, #81c784 0%, #66bb6a 100%);
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: white;
+        }
+        .back-btn {
+            font-size: 20px;
+            color: white;
+        }
+        .header-title {
+            flex: 1;
+            font-size: 18px;
+            font-weight: 500;
+            color: white;
+        }
+        .content {
+            height: calc(100% - 200px);
+            overflow-y: auto;
+        }
+        .section {
+            background: white;
+            margin-bottom: 10px;
+            padding: 20px;
+        }
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .address-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+        .address-icon {
+            font-size: 20px;
+            color: #667eea;
+        }
+        .address-info {
+            flex: 1;
+        }
+        .address-name {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .address-detail {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.4;
+        }
+        .address-phone {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+        .change-btn {
+            color: #66bb6a;
+            font-size: 14px;
+        }
+        .product-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .product-item:last-child {
+            border-bottom: none;
+        }
+        .product-image {
+            width: 60px;
+            height: 60px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .product-info {
+            flex: 1;
+        }
+        .product-name {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .product-spec {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .product-price {
+            font-size: 14px;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+        .product-quantity {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+        .coupon-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+        .coupon-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .coupon-icon {
+            font-size: 20px;
+            color: #ffa726;
+        }
+        .coupon-text {
+            font-size: 14px;
+            color: #333;
+        }
+        .coupon-value {
+            font-size: 14px;
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+        .payment-method {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        .payment-icon {
+            font-size: 20px;
+            color: #4CAF50;
+        }
+        .payment-text {
+            flex: 1;
+            font-size: 14px;
+            color: #333;
+        }
+        .payment-arrow {
+            font-size: 16px;
+            color: #999;
+        }
+        .order-summary {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+        }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .summary-item:last-child {
+            margin-bottom: 0;
+            font-weight: bold;
+            font-size: 16px;
+            color: #ff6b6b;
+            border-top: 1px solid #ddd;
+            padding-top: 8px;
+        }
+        .summary-label {
+            color: #666;
+        }
+        .summary-value {
+            color: #333;
+        }
+        .points-notice {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ffa726;
+        }
+        .points-notice-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #e65100;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .points-notice-text {
+            font-size: 13px;
+            color: #bf360c;
+            line-height: 1.4;
+        }
+        .address-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .address-modal.show {
+            display: flex;
+        }
+        .address-modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .address-modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .address-modal-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        .address-modal-close {
+            font-size: 24px;
+            color: #999;
+            cursor: pointer;
+        }
+        .address-modal-body {
+            padding: 20px;
+        }
+        .address-option {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .address-option:hover {
+            border-color: #66bb6a;
+            background: #f1f8e9;
+        }
+        .address-option.selected {
+            border-color: #66bb6a;
+            background: #e8f5e8;
+        }
+        .address-radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ddd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .address-radio.selected {
+            border-color: #66bb6a;
+            background: #66bb6a;
+        }
+        .address-radio.selected::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+        .address-option-info {
+            flex: 1;
+        }
+        .address-option-name {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .address-option-detail {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.4;
+        }
+        .address-option-phone {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+        .add-address-btn {
+            width: 100%;
+            padding: 15px;
+            border: 2px dashed #66bb6a;
+            border-radius: 8px;
+            background: transparent;
+            color: #66bb6a;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .add-address-btn:hover {
+            background: #f1f8e9;
+        }
+        .bottom-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #eee;
+            padding: 15px 20px;
+        }
+        .total-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .total-text {
+            font-size: 16px;
+            color: #333;
+        }
+        .total-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+        .submit-btn {
+            width: 100%;
+            background: #66bb6a;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="phone-screen">
+            <!-- 状态栏 -->
+            <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 📶 📶 🔋</span>
+            </div>
+            
+            <!-- 头部 -->
+            <div class="header">
+                <div class="back-btn">←</div>
+                <div class="header-title">订单确认</div>
+            </div>
+            
+            <!-- 内容区域 -->
+            <div class="content">
+                <!-- 收货地址 -->
+                <div class="section">
+                    <div class="section-title">
+                        <span>📍</span>
+                        <span>收货地址</span>
+                    </div>
+                    <div class="address-item">
+                        <div class="address-icon">🏠</div>
+                        <div class="address-info">
+                            <div class="address-name">张三 138****8888</div>
+                            <div class="address-detail">北京市朝阳区三里屯街道工体北路8号院</div>
+                        </div>
+                        <div class="change-btn" onclick="showAddressModal()">更换</div>
+                    </div>
+                </div>
+                
+                <!-- 商品信息 -->
+                <div class="section">
+                    <div class="section-title">
+                        <span>🛒</span>
+                        <span>商品信息</span>
+                    </div>
+                    <div class="product-item">
+                        <div class="product-image">🥕</div>
+                        <div class="product-info">
+                            <div class="product-name">有机胡萝卜</div>
+                            <div class="product-spec">500g/袋</div>
+                            <div class="product-price">¥12.8</div>
+                            <div class="product-quantity">x2</div>
+                        </div>
+                    </div>
+                    <div class="product-item">
+                        <div class="product-image">🍎</div>
+                        <div class="product-info">
+                            <div class="product-name">有机苹果</div>
+                            <div class="product-spec">1kg/袋</div>
+                            <div class="product-price">¥18.8</div>
+                            <div class="product-quantity">x1</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 优惠券 -->
+                <div class="section">
+                    <div class="section-title">
+                        <span>🎫</span>
+                        <span>优惠券</span>
+                    </div>
+                    <div class="coupon-item">
+                        <div class="coupon-info">
+                            <div class="coupon-icon">🎫</div>
+                            <div class="coupon-text">满100减20券</div>
+                        </div>
+                        <div class="coupon-value">-¥20</div>
+                    </div>
+                </div>
+                
+                <!-- 支付方式 -->
+                <div class="section">
+                    <div class="section-title">
+                        <span>💳</span>
+                        <span>支付方式</span>
+                    </div>
+                    <div class="payment-method">
+                        <div class="payment-icon">💳</div>
+                        <div class="payment-text">微信支付</div>
+                        <div class="payment-arrow">></div>
+                    </div>
+                </div>
+                
+                <!-- 积分提示 -->
+                <div class="section">
+                    <div class="points-notice">
+                        <div class="points-notice-title">
+                            <span>⭐</span>
+                            <span>积分奖励</span>
+                        </div>
+                        <div class="points-notice-text">
+                            完成本次购买可获得 <strong>42 积分</strong>，积分可用于兑换商品和优惠券
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 订单汇总 -->
+                <div class="section">
+                    <div class="section-title">
+                        <span>📋</span>
+                        <span>订单汇总</span>
+                    </div>
+                    <div class="order-summary">
+                        <div class="summary-item">
+                            <span class="summary-label">商品金额</span>
+                            <span class="summary-value">¥44.4</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">运费</span>
+                            <span class="summary-value">¥8</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">优惠券</span>
+                            <span class="summary-value">-¥20</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">实付金额</span>
+                            <span class="summary-value">¥32.4</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 底部操作栏 -->
+            <div class="bottom-bar">
+                <div class="total-section">
+                    <div class="total-text">实付：</div>
+                    <div class="total-price">¥32.4</div>
+                </div>
+                <button class="submit-btn">提交订单</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 地址选择弹窗 -->
+    <div class="address-modal" id="addressModal">
+        <div class="address-modal-content">
+            <div class="address-modal-header">
+                <div class="address-modal-title">选择收货地址</div>
+                <div class="address-modal-close" onclick="hideAddressModal()">×</div>
+            </div>
+            <div class="address-modal-body">
+                <div class="address-option selected" onclick="selectAddress('address1')">
+                    <div class="address-radio selected"></div>
+                    <div class="address-option-info">
+                        <div class="address-option-name">张三 138****8888</div>
+                        <div class="address-option-detail">北京市朝阳区三里屯街道工体北路8号院</div>
+                    </div>
+                </div>
+                
+                <div class="address-option" onclick="selectAddress('address2')">
+                    <div class="address-radio"></div>
+                    <div class="address-option-info">
+                        <div class="address-option-name">李四 139****9999</div>
+                        <div class="address-option-detail">上海市浦东新区陆家嘴金融贸易区世纪大道100号</div>
+                    </div>
+                </div>
+                
+                <div class="address-option" onclick="selectAddress('address3')">
+                    <div class="address-radio"></div>
+                    <div class="address-option-info">
+                        <div class="address-option-name">王五 136****6666</div>
+                        <div class="address-option-detail">广州市天河区珠江新城花城大道85号</div>
+                    </div>
+                </div>
+                
+                <button class="add-address-btn" onclick="addNewAddress()">
+                    + 添加新地址
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 地址数据
+        const addresses = {
+            'address1': {
+                name: '张三',
+                phone: '138****8888',
+                detail: '北京市朝阳区三里屯街道工体北路8号院'
+            },
+            'address2': {
+                name: '李四',
+                phone: '139****9999',
+                detail: '上海市浦东新区陆家嘴金融贸易区世纪大道100号'
+            },
+            'address3': {
+                name: '王五',
+                phone: '136****6666',
+                detail: '广州市天河区珠江新城花城大道85号'
+            }
+        };
+
+        let currentAddressId = 'address1';
+
+        // 显示地址选择弹窗
+        function showAddressModal() {
+            document.getElementById('addressModal').classList.add('show');
+        }
+
+        // 隐藏地址选择弹窗
+        function hideAddressModal() {
+            document.getElementById('addressModal').classList.remove('show');
+        }
+
+        // 选择地址
+        function selectAddress(addressId) {
+            // 更新选中状态
+            document.querySelectorAll('.address-option').forEach(option => {
+                option.classList.remove('selected');
+                option.querySelector('.address-radio').classList.remove('selected');
+            });
+            
+            event.currentTarget.classList.add('selected');
+            event.currentTarget.querySelector('.address-radio').classList.add('selected');
+            
+            // 更新当前地址
+            currentAddressId = addressId;
+            updateAddressDisplay();
+            
+            // 延迟关闭弹窗
+            setTimeout(() => {
+                hideAddressModal();
+            }, 300);
+        }
+
+        // 更新地址显示
+        function updateAddressDisplay() {
+            const address = addresses[currentAddressId];
+            const addressNameElement = document.querySelector('.address-name');
+            const addressDetailElement = document.querySelector('.address-detail');
+            
+            addressNameElement.textContent = `${address.name} ${address.phone}`;
+            addressDetailElement.textContent = address.detail;
+        }
+
+        // 添加新地址
+        function addNewAddress() {
+            alert('添加新地址功能开发中...');
+        }
+
+        // 点击弹窗外部关闭
+        document.getElementById('addressModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideAddressModal();
+            }
+        });
+    </script>
+</body>
+</html>

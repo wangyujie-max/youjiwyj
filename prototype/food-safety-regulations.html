@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>食品安全法规</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        .phone-container {
+            width: 393px;
+            height: 852px;
+            margin: 20px auto;
+            background: #000;
+            border-radius: 40px;
+            padding: 8px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .phone-frame {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+        }
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #f5f5f5;
+            overflow-y: auto;
+            position: relative;
+        }
+        .banner-container {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            overflow: hidden;
+        }
+        .banner-slides {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .banner-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .banner-slide.active {
+            opacity: 1;
+        }
+        .banner-content {
+            text-align: center;
+            color: white;
+        }
+        .banner-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .banner-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .banner-desc {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .banner-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+        .banner-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .banner-dot.active {
+            background: white;
+        }
+        .back-btn {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 14px;
+            color: white;
+            cursor: pointer;
+            z-index: 10;
+        }
+        .content {
+            padding: 20px;
+        }
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-icon {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+        }
+        .regulation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .regulation-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .regulation-card:hover {
+            transform: translateY(-2px);
+        }
+        .regulation-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .regulation-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .regulation-desc {
+            font-size: 12px;
+            color: #666;
+        }
+        .law-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .law-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        .law-icon {
+            width: 40px;
+            height: 40px;
+            background: #e8f5e8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #66bb6a;
+            flex-shrink: 0;
+        }
+        .law-content {
+            flex: 1;
+        }
+        .law-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 3px;
+        }
+        .law-desc {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+        }
+        .standard-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .standard-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        .standard-number {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            flex-shrink: 0;
+        }
+        .standard-content {
+            flex: 1;
+        }
+        .standard-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 3px;
+        }
+        .standard-desc {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+        }
+        .tip-card {
+            background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #66bb6a;
+        }
+        .tip-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tip-content {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+        .penalty-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .penalty-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        .penalty-icon {
+            width: 40px;
+            height: 40px;
+            background: #e8f5e8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #66bb6a;
+            flex-shrink: 0;
+        }
+        .penalty-content {
+            flex: 1;
+        }
+        .penalty-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 3px;
+        }
+        .penalty-desc {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+        }
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            padding: 10px 0;
+        }
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            color: #999;
+            font-size: 12px;
+        }
+        .nav-item.active {
+            color: #66bb6a;
+        }
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <div class="phone-frame">
+            <div class="phone-screen">
+                <!-- 轮播图 -->
+                <div class="banner-container">
+                    <div class="banner-slides">
+                        <div class="banner-slide active">
+                            <div class="banner-content">
+                                <div class="banner-icon">🛡️</div>
+                                <div class="banner-title">食品安全法规</div>
+                                <div class="banner-desc">法律保障，安全第一</div>
+                            </div>
+                        </div>
+                        <div class="banner-slide">
+                            <div class="banner-content">
+                                <div class="banner-icon">📋</div>
+                                <div class="banner-title">严格标准</div>
+                                <div class="banner-desc">国家标准，强制执行</div>
+                            </div>
+                        </div>
+                        <div class="banner-slide">
+                            <div class="banner-content">
+                                <div class="banner-icon">⚖️</div>
+                                <div class="banner-title">法律责任</div>
+                                <div class="banner-desc">违法必究，严惩不贷</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="banner-dots">
+                        <span class="banner-dot active" onclick="currentSlide(1)"></span>
+                        <span class="banner-dot" onclick="currentSlide(2)"></span>
+                        <span class="banner-dot" onclick="currentSlide(3)"></span>
+                    </div>
+                    <button class="back-btn" onclick="goBack()">← 返回</button>
+                </div>
+
+                <!-- 内容 -->
+                <div class="content">
+                    <!-- 法规体系 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">📚</div>
+                            法规体系
+                        </div>
+                        <div class="regulation-grid">
+                            <div class="regulation-card">
+                                <div class="regulation-icon">📜</div>
+                                <div class="regulation-name">食品安全法</div>
+                                <div class="regulation-desc">基本法律，全面规范</div>
+                            </div>
+                            <div class="regulation-card">
+                                <div class="regulation-icon">📋</div>
+                                <div class="regulation-name">实施条例</div>
+                                <div class="regulation-desc">具体细则，操作指南</div>
+                            </div>
+                            <div class="regulation-card">
+                                <div class="regulation-icon">🏛️</div>
+                                <div class="regulation-name">部门规章</div>
+                                <div class="regulation-desc">专业规定，行业标准</div>
+                            </div>
+                            <div class="regulation-card">
+                                <div class="regulation-icon">🌍</div>
+                                <div class="regulation-name">国家标准</div>
+                                <div class="regulation-desc">技术标准，质量要求</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 主要法规 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">📖</div>
+                            主要法规
+                        </div>
+                        <div class="law-list">
+                            <div class="law-item">
+                                <div class="law-icon">📜</div>
+                                <div class="law-content">
+                                    <div class="law-title">《食品安全法》</div>
+                                    <div class="law-desc">2015年修订，确立了食品安全工作的基本原则，明确了各方责任，建立了完整的监管体系</div>
+                                </div>
+                            </div>
+                            <div class="law-item">
+                                <div class="law-icon">📋</div>
+                                <div class="law-content">
+                                    <div class="law-title">《食品安全法实施条例》</div>
+                                    <div class="law-desc">2019年修订，细化了食品安全法的各项规定，明确了具体的操作程序和标准</div>
+                                </div>
+                            </div>
+                            <div class="law-item">
+                                <div class="law-icon">🌱</div>
+                                <div class="law-content">
+                                    <div class="law-title">《农产品质量安全法》</div>
+                                    <div class="law-desc">专门规范农产品质量安全的法律，对有机农产品生产、加工、销售等环节进行规范</div>
+                                </div>
+                            </div>
+                            <div class="law-item">
+                                <div class="law-icon">🏭</div>
+                                <div class="law-content">
+                                    <div class="law-title">《食品生产许可管理办法》</div>
+                                    <div class="law-desc">规范食品生产许可的申请、审查、发证、变更、延续、注销等程序和要求</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 安全标准 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">📊</div>
+                            安全标准
+                        </div>
+                        <div class="standard-list">
+                            <div class="standard-item">
+                                <div class="standard-number">1</div>
+                                <div class="standard-content">
+                                    <div class="standard-title">农药残留标准</div>
+                                    <div class="standard-desc">严格限制农药残留量，有机产品不得检出化学农药残留</div>
+                                </div>
+                            </div>
+                            <div class="standard-item">
+                                <div class="standard-number">2</div>
+                                <div class="standard-content">
+                                    <div class="standard-title">重金属限量标准</div>
+                                    <div class="standard-desc">对铅、汞、镉、砷等重金属含量进行严格限制</div>
+                                </div>
+                            </div>
+                            <div class="standard-item">
+                                <div class="standard-number">3</div>
+                                <div class="standard-content">
+                                    <div class="standard-title">微生物限量标准</div>
+                                    <div class="standard-desc">对大肠杆菌、沙门氏菌等致病菌进行严格控制</div>
+                                </div>
+                            </div>
+                            <div class="standard-item">
+                                <div class="standard-number">4</div>
+                                <div class="standard-content">
+                                    <div class="standard-title">添加剂使用标准</div>
+                                    <div class="standard-desc">严格限制食品添加剂的使用种类和用量</div>
+                                </div>
+                            </div>
+                            <div class="standard-item">
+                                <div class="standard-number">5</div>
+                                <div class="standard-content">
+                                    <div class="standard-title">包装材料标准</div>
+                                    <div class="standard-desc">确保包装材料无毒无害，不影响食品安全</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 监管要求 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">🔍</div>
+                            监管要求
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>📝</span>
+                                生产记录
+                            </div>
+                            <div class="tip-content">
+                                建立完整的生产记录，包括原料来源、生产过程、检验结果等，确保可追溯性。
+                            </div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>🏷️</span>
+                                标识标签
+                            </div>
+                            <div class="tip-content">
+                                产品标识必须真实、准确，不得虚假宣传，有机产品必须标注有机认证标识。
+                            </div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>🔬</span>
+                                检验检测
+                            </div>
+                            <div class="tip-content">
+                                定期进行产品检验检测，确保产品符合食品安全标准，不合格产品不得销售。
+                            </div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>📦</span>
+                                储存运输
+                            </div>
+                            <div class="tip-content">
+                                建立完善的储存运输管理制度，确保产品在储存运输过程中不受污染。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 法律责任 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">⚖️</div>
+                            法律责任
+                        </div>
+                        <div class="penalty-list">
+                            <div class="penalty-item">
+                                <div class="penalty-icon">💰</div>
+                                <div class="penalty-content">
+                                    <div class="penalty-title">行政处罚</div>
+                                    <div class="penalty-desc">违反食品安全法规的，可处以警告、罚款、没收违法所得、责令停产停业等处罚</div>
+                                </div>
+                            </div>
+                            <div class="penalty-item">
+                                <div class="penalty-icon">🚫</div>
+                                <div class="penalty-content">
+                                    <div class="penalty-title">吊销许可</div>
+                                    <div class="penalty-desc">情节严重的，可吊销食品生产许可证、食品经营许可证等证照</div>
+                                </div>
+                            </div>
+                            <div class="penalty-item">
+                                <div class="penalty-icon">⚖️</div>
+                                <div class="penalty-content">
+                                    <div class="penalty-title">刑事责任</div>
+                                    <div class="penalty-desc">构成犯罪的，依法追究刑事责任，最高可判处无期徒刑</div>
+                                </div>
+                            </div>
+                            <div class="penalty-item">
+                                <div class="penalty-icon">💸</div>
+                                <div class="penalty-content">
+                                    <div class="penalty-title">民事赔偿</div>
+                                    <div class="penalty-desc">造成消费者损害的，应当承担民事赔偿责任，包括医疗费、误工费等</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 底部导航 -->
+                <div class="bottom-nav">
+                    <div class="nav-item">
+                        <div class="nav-icon">🏠</div>
+                        <div>主页</div>
+                    </div>
+                    <div class="nav-item">
+                        <div class="nav-icon">🛒</div>
+                        <div>商城</div>
+                    </div>
+                    <div class="nav-item">
+                        <div class="nav-icon">💬</div>
+                        <div>消息</div>
+                    </div>
+                    <div class="nav-item active">
+                        <div class="nav-icon">👤</div>
+                        <div>我的</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentBanner = 0;
+        const banners = document.querySelectorAll('.banner-slide');
+        const dots = document.querySelectorAll('.banner-dot');
+
+        // 轮播图切换
+        function currentSlide(n) {
+            showSlide(currentBanner = n - 1);
+        }
+
+        function showSlide(n) {
+            // 隐藏所有轮播图
+            banners.forEach(banner => banner.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            // 显示当前轮播图
+            if (n >= banners.length) currentBanner = 0;
+            if (n < 0) currentBanner = banners.length - 1;
+            
+            banners[currentBanner].classList.add('active');
+            dots[currentBanner].classList.add('active');
+        }
+
+        // 自动轮播
+        function autoSlide() {
+            currentBanner++;
+            showSlide(currentBanner);
+        }
+
+        // 启动自动轮播
+        setInterval(autoSlide, 3000);
+
+        function goBack() {
+            window.parent.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
+
+

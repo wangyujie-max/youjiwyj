@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>当季热销</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        .phone-container {
+            width: 393px;
+            height: 852px;
+            margin: 20px auto;
+            background: #000;
+            border-radius: 40px;
+            padding: 8px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .phone-frame {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+        }
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #f5f5f5;
+            overflow-y: auto;
+            position: relative;
+        }
+        .header {
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        .header h1 {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .back-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 14px;
+            color: white;
+            cursor: pointer;
+        }
+        .content {
+            padding: 20px;
+        }
+        .season-info {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+        .season-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .season-icon {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+        }
+        .season-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .season-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        .feature-tag {
+            background: #f1f8e9;
+            color: #66bb6a;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-icon {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-2px);
+        }
+        .product-image {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(45deg, #e8f5e8, #f1f8e9);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .product-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .product-desc {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        .product-price {
+            font-size: 16px;
+            font-weight: bold;
+            color: #66bb6a;
+            margin-bottom: 5px;
+        }
+        .product-points {
+            font-size: 11px;
+            color: #ff9800;
+        }
+        .product-tag {
+            background: #ff6b6b;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+        .hot-tag {
+            background: #ff4444;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+        .sale-tag {
+            background: #ff9800;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            padding: 10px 0;
+        }
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            color: #999;
+            font-size: 12px;
+        }
+        .nav-item.active {
+            color: #66bb6a;
+        }
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <div class="phone-frame">
+            <div class="phone-screen">
+                <!-- 头部 -->
+                <div class="header">
+                    <button class="back-btn" onclick="goBack()">← 返回</button>
+                    <h1>当季热销</h1>
+                    <p>应季蔬菜，营养丰富</p>
+                </div>
+
+                <!-- 内容 -->
+                <div class="content">
+                    <!-- 当季信息 -->
+                    <div class="season-info">
+                        <div class="season-title">
+                            <div class="season-icon">🍅</div>
+                            春季当季蔬菜
+                        </div>
+                        <div class="season-desc">
+                            春季是蔬菜生长的黄金季节，我们精选当季最新鲜的有机蔬菜，营养丰富，口感鲜美，让您享受春天的味道。
+                        </div>
+                        <div class="season-features">
+                            <span class="feature-tag">当季新鲜</span>
+                            <span class="feature-tag">营养丰富</span>
+                            <span class="feature-tag">口感鲜美</span>
+                            <span class="feature-tag">有机种植</span>
+                        </div>
+                    </div>
+
+                    <!-- 热销排行 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">🔥</div>
+                            热销排行
+                        </div>
+                        <div class="product-grid">
+                            <div class="product-card">
+                                <div class="hot-tag">热销第1</div>
+                                <div class="product-image">🥬</div>
+                                <div class="product-name">有机小白菜</div>
+                                <div class="product-desc">春季当季，嫩绿鲜嫩</div>
+                                <div class="product-price">¥12.8/斤</div>
+                                <div class="product-points">购买可得 12 积分</div>
+                            </div>
+                            <div class="product-card">
+                                <div class="hot-tag">热销第2</div>
+                                <div class="product-image">🥕</div>
+                                <div class="product-name">有机胡萝卜</div>
+                                <div class="product-desc">春季收获，甜脆可口</div>
+                                <div class="product-price">¥15.2/斤</div>
+                                <div class="product-points">购买可得 15 积分</div>
+                            </div>
+                            <div class="product-card">
+                                <div class="hot-tag">热销第3</div>
+                                <div class="product-image">🥒</div>
+                                <div class="product-name">有机黄瓜</div>
+                                <div class="product-desc">春季新品，清脆爽口</div>
+                                <div class="product-price">¥9.8/斤</div>
+                                <div class="product-points">购买可得 9 积分</div>
+                            </div>
+                            <div class="product-card">
+                                <div class="hot-tag">热销第4</div>
+                                <div class="product-image">🍅</div>
+                                <div class="product-name">有机番茄</div>
+                                <div class="product-desc">春季成熟，口感鲜美</div>
+                                <div class="product-price">¥18.6/斤</div>
+                                <div class="product-points">购买可得 18 积分</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 特价促销 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">💰</div>
+                            特价促销
+                        </div>
+                        <div class="product-grid">
+                            <div class="product-card">
+                                <div class="sale-tag">限时特价</div>
+                                <div class="product-image">🌶️</div>
+                                <div class="product-name">有机辣椒</div>
+                                <div class="product-desc">春季特价，辣度适中</div>
+                                <div class="product-price">¥22.0/斤</div>
+                                <div class="product-points">购买可得 22 积分</div>
+                            </div>
+                            <div class="product-card">
+                                <div class="sale-tag">买二送一</div>
+                                <div class="product-image">🧄</div>
+                                <div class="product-name">有机大蒜</div>
+                                <div class="product-desc">春季促销，香味浓郁</div>
+                                <div class="product-price">¥28.0/斤</div>
+                                <div class="product-points">购买可得 28 积分</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 新品上市 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">🆕</div>
+                            新品上市
+                        </div>
+                        <div class="product-grid">
+                            <div class="product-card">
+                                <div class="product-tag">新品</div>
+                                <div class="product-image">🥬</div>
+                                <div class="product-name">有机菠菜</div>
+                                <div class="product-desc">春季新品，营养丰富</div>
+                                <div class="product-price">¥16.8/斤</div>
+                                <div class="product-points">购买可得 16 积分</div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-tag">新品</div>
+                                <div class="product-image">🥬</div>
+                                <div class="product-name">有机韭菜</div>
+                                <div class="product-desc">春季时令，香味浓郁</div>
+                                <div class="product-price">¥14.5/斤</div>
+                                <div class="product-points">购买可得 14 积分</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 底部导航 -->
+                <div class="bottom-nav">
+                    <div class="nav-item active">
+                        <div class="nav-icon">🏠</div>
+                        <div>主页</div>
+                    </div>
+                    <div class="nav-item">
+                        <div class="nav-icon">🛒</div>
+                        <div>商城</div>
+                    </div>
+                    <div class="nav-item">
+                        <div class="nav-icon">💬</div>
+                        <div>消息</div>
+                    </div>
+                    <div class="nav-item">
+                        <div class="nav-icon">👤</div>
+                        <div>我的</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goBack() {
+            window.parent.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
+
+

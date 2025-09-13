@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>储存方法</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        .phone-container {
+            width: 393px;
+            height: 852px;
+            margin: 20px auto;
+            background: #000;
+            border-radius: 40px;
+            padding: 8px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .phone-frame {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+        }
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #f5f5f5;
+            overflow-y: auto;
+            position: relative;
+        }
+        .banner-container {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            overflow: hidden;
+        }
+        .banner-slides {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .banner-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .banner-slide.active {
+            opacity: 1;
+        }
+        .banner-content {
+            text-align: center;
+            color: white;
+        }
+        .banner-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .banner-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .banner-desc {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .banner-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+        .banner-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .banner-dot.active {
+            background: white;
+        }
+        .back-btn {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 14px;
+            color: white;
+            cursor: pointer;
+            z-index: 10;
+        }
+        .content {
+            padding: 20px;
+        }
+        .intro-card {
+            background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid #66bb6a;
+            text-align: center;
+        }
+        .intro-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #66bb6a, #4caf50);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: white;
+            margin: 0 auto 20px;
+            box-shadow: 0 6px 20px rgba(102, 187, 106, 0.3);
+        }
+        .intro-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .intro-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-icon {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+        }
+        .storage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .storage-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .storage-card:hover {
+            transform: translateY(-2px);
+        }
+        .storage-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .storage-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .storage-desc {
+            font-size: 12px;
+            color: #666;
+        }
+        .benefit-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        .benefit-icon {
+            width: 40px;
+            height: 40px;
+            background: #e8f5e8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #66bb6a;
+            flex-shrink: 0;
+        }
+        .benefit-content {
+            flex: 1;
+        }
+        .benefit-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 3px;
+        }
+        .benefit-desc {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+        }
+        .tip-card {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #2196f3;
+        }
+        .tip-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #1976d2;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tip-content {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+        .temperature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        .temp-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+        }
+        .temp-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .temp-range {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .temp-foods {
+            font-size: 11px;
+            color: #999;
+            line-height: 1.3;
+        }
+        .warning-card {
+            background: linear-gradient(135deg, #ffebee, #ffcdd2);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #f44336;
+        }
+        .warning-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #d32f2f;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .warning-content {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            padding: 10px 0;
+        }
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            color: #999;
+            font-size: 12px;
+        }
+        .nav-item.active {
+            color: #66bb6a;
+        }
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <div class="phone-frame">
+            <div class="phone-screen">
+                <!-- 轮播图 -->
+                <div class="banner-container">
+                    <div class="banner-slides">
+                        <div class="banner-slide active">
+                            <div class="banner-content">
+                                <div class="banner-icon">❄️</div>
+                                <div class="banner-title">储存方法</div>
+                                <div class="banner-desc">科学储存，保持新鲜</div>
+                            </div>
+                        </div>
+                        <div class="banner-slide">
+                            <div class="banner-content">
+                                <div class="banner-icon">🌡️</div>
+                                <div class="banner-title">温度控制</div>
+                                <div class="banner-desc">适宜温度，延长保质期</div>
+                            </div>
+                        </div>
+                        <div class="banner-slide">
+                            <div class="banner-content">
+                                <div class="banner-icon">📦</div>
+                                <div class="banner-title">适当包装</div>
+                                <div class="banner-desc">透气包装，保持品质</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="banner-dots">
+                        <span class="banner-dot active" onclick="currentSlide(1)"></span>
+                        <span class="banner-dot" onclick="currentSlide(2)"></span>
+                        <span class="banner-dot" onclick="currentSlide(3)"></span>
+                    </div>
+                    <button class="back-btn" onclick="goBack()">← 返回</button>
+                </div>
+
+                <!-- 内容 -->
+                <div class="content">
+
+                    <!-- 储存方式 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">📦</div>
+                            储存方式
+                        </div>
+                        <div class="storage-grid">
+                            <div class="storage-card">
+                                <div class="storage-icon">❄️</div>
+                                <div class="storage-name">冷藏储存</div>
+                                <div class="storage-desc">0-4℃低温保存</div>
+                            </div>
+                            <div class="storage-card">
+                                <div class="storage-icon">🧊</div>
+                                <div class="storage-name">冷冻储存</div>
+                                <div class="storage-desc">-18℃以下保存</div>
+                            </div>
+                            <div class="storage-card">
+                                <div class="storage-icon">🌡️</div>
+                                <div class="storage-name">常温储存</div>
+                                <div class="storage-desc">15-25℃阴凉处</div>
+                            </div>
+                            <div class="storage-card">
+                                <div class="storage-icon">🌬️</div>
+                                <div class="storage-name">通风储存</div>
+                                <div class="storage-desc">保持空气流通</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 温度要求 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">🌡️</div>
+                            温度要求
+                        </div>
+                        <div class="temperature-grid">
+                            <div class="temp-card">
+                                <div class="temp-title">冷藏区</div>
+                                <div class="temp-range">0-4℃</div>
+                                <div class="temp-foods">叶菜、根茎类、乳制品</div>
+                            </div>
+                            <div class="temp-card">
+                                <div class="temp-title">保鲜区</div>
+                                <div class="temp-range">4-8℃</div>
+                                <div class="temp-foods">水果、部分蔬菜</div>
+                            </div>
+                            <div class="temp-card">
+                                <div class="temp-title">常温区</div>
+                                <div class="temp-range">15-25℃</div>
+                                <div class="temp-foods">土豆、洋葱、香蕉</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 储存原则 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">📋</div>
+                            储存原则
+                        </div>
+                        <div class="benefit-list">
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🧼</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">清洁干燥</div>
+                                    <div class="benefit-desc">储存前确保食材清洁干燥，避免水分导致腐烂</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">📦</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">适当包装</div>
+                                    <div class="benefit-desc">使用透气的包装材料，避免密封过严</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">⏰</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">及时处理</div>
+                                    <div class="benefit-desc">发现变质食材及时处理，避免影响其他食材</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🏷️</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">标注日期</div>
+                                    <div class="benefit-desc">标注购买或储存日期，便于管理</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 分类储存 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">🗂️</div>
+                            分类储存
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>🥬</span>
+                                叶菜类
+                            </div>
+                            <div class="tip-content">
+                                用湿纸巾包裹根部，放入保鲜袋中，冷藏保存2-3天。避免挤压，保持通风。
+                            </div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>🥕</span>
+                                根茎类
+                            </div>
+                            <div class="tip-content">
+                                去除泥土，用报纸包裹，放在阴凉通风处。土豆避免见光，防止发芽。
+                            </div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>🍎</span>
+                                水果类
+                            </div>
+                            <div class="tip-content">
+                                大部分水果适合冷藏，但香蕉、芒果等热带水果不宜冷藏，应常温保存。
+                            </div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>🥛</div>
+                                乳制品
+                            </div>
+                            <div class="tip-content">
+                                必须冷藏保存，注意保质期。开封后尽快食用，避免反复取出。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 注意事项 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">⚠️</div>
+                            注意事项
+                        </div>
+                        <div class="warning-card">
+                            <div class="warning-title">
+                                <span>🚫</span>
+                                避免混放
+                            </div>
+                            <div class="warning-content">
+                                不同食材分开储存，避免串味。特别是气味较重的食材如洋葱、大蒜等。
+                            </div>
+                        </div>
+                        <div class="warning-card">
+                            <div class="warning-title">
+                                <span>🌡️</span>
+                                温度稳定
+                            </div>
+                            <div class="warning-content">
+                                保持储存环境温度稳定，避免频繁开关冰箱门导致温度波动。
+                            </div>
+                        </div>
+                        <div class="warning-card">
+                            <div class="warning-title">
+                                <span>💧</span>
+                                湿度控制
+                            </div>
+                            <div class="warning-content">
+                                控制储存环境湿度，过湿容易发霉，过干容易失水。
+                            </div>
+                        </div>
+                        <div class="warning-card">
+                            <div class="warning-title">
+                                <span>🔍</span>
+                                定期检查
+                            </div>
+                            <div class="warning-content">
+                                定期检查储存的食材，及时处理变质或过期的食品。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 延长保质期 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">⏳</div>
+                            延长保质期
+                        </div>
+                        <div class="benefit-list">
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🧊</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">预处理</div>
+                                    <div class="benefit-desc">清洗、切块后分装冷冻，延长保存时间</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🌿</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">真空包装</div>
+                                    <div class="benefit-desc">使用真空包装机，减少氧气接触</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🍋</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">酸性处理</div>
+                                    <div class="benefit-desc">用柠檬汁等酸性物质处理，延缓氧化</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🥶</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">快速冷冻</div>
+                                    <div class="benefit-desc">快速冷冻可以保持食材的细胞结构</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 底部导航 -->
+                <div class="bottom-nav">
+                    <div class="nav-item">
+                        <div class="nav-icon">🏠</div>
+                        <div>主页</div>
+                    </div>
+                    <div class="nav-item">
+                        <div class="nav-icon">🛒</div>
+                        <div>商城</div>
+                    </div>
+                    <div class="nav-item">
+                        <div class="nav-icon">💬</div>
+                        <div>消息</div>
+                    </div>
+                    <div class="nav-item active">
+                        <div class="nav-icon">👤</div>
+                        <div>我的</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentBanner = 0;
+        const banners = document.querySelectorAll('.banner-slide');
+        const dots = document.querySelectorAll('.banner-dot');
+
+        // 轮播图切换
+        function currentSlide(n) {
+            showSlide(currentBanner = n - 1);
+        }
+
+        function showSlide(n) {
+            // 隐藏所有轮播图
+            banners.forEach(banner => banner.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            // 显示当前轮播图
+            if (n >= banners.length) currentBanner = 0;
+            if (n < 0) currentBanner = banners.length - 1;
+            
+            banners[currentBanner].classList.add('active');
+            dots[currentBanner].classList.add('active');
+        }
+
+        // 自动轮播
+        function autoSlide() {
+            currentBanner++;
+            showSlide(currentBanner);
+        }
+
+        // 启动自动轮播
+        setInterval(autoSlide, 3000);
+
+        function goBack() {
+            window.parent.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

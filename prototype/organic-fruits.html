@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>有机水果</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        .phone-container {
+            width: 393px;
+            height: 852px;
+            margin: 20px auto;
+            background: #000;
+            border-radius: 40px;
+            padding: 8px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .phone-frame {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+        }
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #f5f5f5;
+            overflow-y: auto;
+            position: relative;
+        }
+        .banner-container {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            overflow: hidden;
+        }
+        .banner-slides {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .banner-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .banner-slide.active {
+            opacity: 1;
+        }
+        .banner-content {
+            text-align: center;
+            color: white;
+        }
+        .banner-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .banner-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .banner-desc {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .banner-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+        .banner-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .banner-dot.active {
+            background: white;
+        }
+        .back-btn {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 14px;
+            color: white;
+            cursor: pointer;
+            z-index: 10;
+        }
+        .content {
+            padding: 20px;
+        }
+        .intro-card {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid #ffcc02;
+            text-align: center;
+        }
+        .intro-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: white;
+            margin: 0 auto 20px;
+            box-shadow: 0 6px 20px rgba(255, 152, 0, 0.3);
+        }
+        .intro-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .intro-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-icon {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+        }
+        .fruit-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .fruit-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .fruit-card:hover {
+            transform: translateY(-2px);
+        }
+        .fruit-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .fruit-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .fruit-desc {
+            font-size: 12px;
+            color: #666;
+        }
+        .benefit-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        .benefit-icon {
+            width: 40px;
+            height: 40px;
+            background: #e8f5e8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #66bb6a;
+            flex-shrink: 0;
+        }
+        .benefit-content {
+            flex: 1;
+        }
+        .benefit-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 3px;
+        }
+        .benefit-desc {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+        }
+        .tip-card {
+            background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #66bb6a;
+        }
+        .tip-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tip-content {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+        .season-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .season-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+        }
+        .season-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .season-fruits {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+        }
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            padding: 10px 0;
+        }
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            color: #999;
+            font-size: 12px;
+        }
+        .nav-item.active {
+            color: #66bb6a;
+        }
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <div class="phone-frame">
+            <div class="phone-screen">
+                <!-- 轮播图 -->
+                <div class="banner-container">
+                    <div class="banner-slides">
+                        <div class="banner-slide active">
+                            <div class="banner-content">
+                                <div class="banner-icon">🍎</div>
+                                <div class="banner-title">有机水果</div>
+                                <div class="banner-desc">天然成熟，香甜可口</div>
+                            </div>
+                        </div>
+                        <div class="banner-slide">
+                            <div class="banner-content">
+                                <div class="banner-icon">🌿</div>
+                                <div class="banner-title">无化学添加</div>
+                                <div class="banner-desc">纯天然种植，安全放心</div>
+                            </div>
+                        </div>
+                        <div class="banner-slide">
+                            <div class="banner-content">
+                                <div class="banner-icon">💪</div>
+                                <div class="banner-title">营养丰富</div>
+                                <div class="banner-desc">维生素含量更高</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="banner-dots">
+                        <span class="banner-dot active" onclick="currentSlide(1)"></span>
+                        <span class="banner-dot" onclick="currentSlide(2)"></span>
+                        <span class="banner-dot" onclick="currentSlide(3)"></span>
+                    </div>
+                    <button class="back-btn" onclick="goBack()">← 返回</button>
+                </div>
+
+                <!-- 内容 -->
+                <div class="content">
+
+                    <!-- 常见有机水果 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">🍓</div>
+                            常见有机水果
+                        </div>
+                        <div class="fruit-grid">
+                            <div class="fruit-card">
+                                <div class="fruit-icon">🍎</div>
+                                <div class="fruit-name">苹果</div>
+                                <div class="fruit-desc">富含膳食纤维和维生素C</div>
+                            </div>
+                            <div class="fruit-card">
+                                <div class="fruit-icon">🍌</div>
+                                <div class="fruit-name">香蕉</div>
+                                <div class="fruit-desc">富含钾元素，有助于心脏健康</div>
+                            </div>
+                            <div class="fruit-card">
+                                <div class="fruit-icon">🍊</div>
+                                <div class="fruit-name">橙子</div>
+                                <div class="fruit-desc">维生素C含量丰富</div>
+                            </div>
+                            <div class="fruit-card">
+                                <div class="fruit-icon">🍇</div>
+                                <div class="fruit-name">葡萄</div>
+                                <div class="fruit-desc">含有抗氧化物质花青素</div>
+                            </div>
+                            <div class="fruit-card">
+                                <div class="fruit-icon">🍓</div>
+                                <div class="fruit-name">草莓</div>
+                                <div class="fruit-desc">富含维生素C和叶酸</div>
+                            </div>
+                            <div class="fruit-card">
+                                <div class="fruit-icon">🥝</div>
+                                <div class="fruit-name">猕猴桃</div>
+                                <div class="fruit-desc">维生素C含量极高</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 营养价值 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">💊</div>
+                            营养价值
+                        </div>
+                        <div class="benefit-list">
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🌿</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">天然无污染</div>
+                                    <div class="benefit-desc">无农药残留，无化学添加剂，更加安全健康</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">💪</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">营养密度高</div>
+                                    <div class="benefit-desc">维生素、矿物质含量通常比普通水果更高</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🛡️</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">抗氧化能力强</div>
+                                    <div class="benefit-desc">含有更多的抗氧化物质，有助于抗衰老</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🌱</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">口感更佳</div>
+                                    <div class="benefit-desc">自然成熟，口感更加香甜，风味更浓郁</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 保存方法 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">❄️</div>
+                            保存方法
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>🌡️</span>
+                                温度控制
+                            </div>
+                            <div class="tip-content">
+                                大部分水果适宜在0-4℃的低温环境下保存，但香蕉、芒果等热带水果不宜冷藏。
+                            </div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>💧</span>
+                                湿度管理
+                            </div>
+                            <div class="tip-content">
+                                保持适当的湿度，避免水果失水或过湿导致腐烂。
+                            </div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>📦</span>
+                                包装方式
+                            </div>
+                            <div class="tip-content">
+                                使用透气的包装材料，避免密封过严导致水果呼吸不畅。
+                            </div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>⏰</span>
+                                及时食用
+                            </div>
+                            <div class="tip-content">
+                                有机水果保质期相对较短，建议购买后尽快食用，保持最佳口感。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 食用建议 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">🍽️</div>
+                            食用建议
+                        </div>
+                        <div class="benefit-list">
+                            <div class="benefit-item">
+                                <div class="benefit-icon">⏰</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">最佳食用时间</div>
+                                    <div class="benefit-desc">建议在餐前30分钟或餐后2小时食用，有助于营养吸收</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🧼</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">清洗方法</div>
+                                    <div class="benefit-desc">用流动的清水轻轻搓洗，去除表面污垢和残留物</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🍎</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">连皮食用</div>
+                                    <div class="benefit-desc">果皮富含营养，建议清洗干净后连皮食用</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🥤</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">搭配建议</div>
+                                    <div class="benefit-desc">可以搭配酸奶、坚果等，增加营养价值和口感层次</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 时令水果 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">📅</div>
+                            时令水果
+                        </div>
+                        <div class="season-grid">
+                            <div class="season-card">
+                                <div class="season-title">春季</div>
+                                <div class="season-fruits">草莓、樱桃、枇杷、杨梅</div>
+                            </div>
+                            <div class="season-card">
+                                <div class="season-title">夏季</div>
+                                <div class="season-fruits">西瓜、桃子、葡萄、荔枝</div>
+                            </div>
+                            <div class="season-card">
+                                <div class="season-title">秋季</div>
+                                <div class="season-fruits">苹果、梨、柿子、石榴</div>
+                            </div>
+                            <div class="season-card">
+                                <div class="season-title">冬季</div>
+                                <div class="season-fruits">橙子、柚子、猕猴桃、甘蔗</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 底部导航 -->
+                <div class="bottom-nav">
+                    <div class="nav-item">
+                        <div class="nav-icon">🏠</div>
+                        <div>主页</div>
+                    </div>
+                    <div class="nav-item">
+                        <div class="nav-icon">🛒</div>
+                        <div>商城</div>
+                    </div>
+                    <div class="nav-item">
+                        <div class="nav-icon">💬</div>
+                        <div>消息</div>
+                    </div>
+                    <div class="nav-item active">
+                        <div class="nav-icon">👤</div>
+                        <div>我的</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentBanner = 0;
+        const banners = document.querySelectorAll('.banner-slide');
+        const dots = document.querySelectorAll('.banner-dot');
+
+        // 轮播图切换
+        function currentSlide(n) {
+            showSlide(currentBanner = n - 1);
+        }
+
+        function showSlide(n) {
+            // 隐藏所有轮播图
+            banners.forEach(banner => banner.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            // 显示当前轮播图
+            if (n >= banners.length) currentBanner = 0;
+            if (n < 0) currentBanner = banners.length - 1;
+            
+            banners[currentBanner].classList.add('active');
+            dots[currentBanner].classList.add('active');
+        }
+
+        // 自动轮播
+        function autoSlide() {
+            currentBanner++;
+            showSlide(currentBanner);
+        }
+
+        // 启动自动轮播
+        setInterval(autoSlide, 3000);
+
+        function goBack() {
+            window.parent.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

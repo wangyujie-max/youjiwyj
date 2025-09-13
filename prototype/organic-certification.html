@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>有机认证标准</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        .phone-container {
+            width: 393px;
+            height: 852px;
+            margin: 20px auto;
+            background: #000;
+            border-radius: 40px;
+            padding: 8px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .phone-frame {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+        }
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #f5f5f5;
+            overflow-y: auto;
+            position: relative;
+        }
+        .banner-container {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            overflow: hidden;
+        }
+        .banner-slides {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .banner-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .banner-slide.active {
+            opacity: 1;
+        }
+        .banner-content {
+            text-align: center;
+            color: white;
+        }
+        .banner-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .banner-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .banner-desc {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .banner-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+        .banner-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .banner-dot.active {
+            background: white;
+        }
+        .back-btn {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 14px;
+            color: white;
+            cursor: pointer;
+            z-index: 10;
+        }
+        .content {
+            padding: 20px;
+        }
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-icon {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+        }
+        .standard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .standard-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .standard-card:hover {
+            transform: translateY(-2px);
+        }
+        .standard-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .standard-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .standard-desc {
+            font-size: 12px;
+            color: #666;
+        }
+        .process-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .process-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        .process-number {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            flex-shrink: 0;
+        }
+        .process-content {
+            flex: 1;
+        }
+        .process-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 3px;
+        }
+        .process-desc {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+        }
+        .requirement-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .requirement-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        .requirement-icon {
+            width: 40px;
+            height: 40px;
+            background: #e8f5e8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #66bb6a;
+            flex-shrink: 0;
+        }
+        .requirement-content {
+            flex: 1;
+        }
+        .requirement-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 3px;
+        }
+        .requirement-desc {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+        }
+        .tip-card {
+            background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #66bb6a;
+        }
+        .tip-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tip-content {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            padding: 10px 0;
+        }
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            color: #999;
+            font-size: 12px;
+        }
+        .nav-item.active {
+            color: #66bb6a;
+        }
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <div class="phone-frame">
+            <div class="phone-screen">
+                <!-- 轮播图 -->
+                <div class="banner-container">
+                    <div class="banner-slides">
+                        <div class="banner-slide active">
+                            <div class="banner-content">
+                                <div class="banner-icon">🏆</div>
+                                <div class="banner-title">有机认证标准</div>
+                                <div class="banner-desc">权威认证，品质保证</div>
+                            </div>
+                        </div>
+                        <div class="banner-slide">
+                            <div class="banner-content">
+                                <div class="banner-icon">🌿</div>
+                                <div class="banner-title">严格标准</div>
+                                <div class="banner-desc">无农药残留，生态种植</div>
+                            </div>
+                        </div>
+                        <div class="banner-slide">
+                            <div class="banner-content">
+                                <div class="banner-icon">📋</div>
+                                <div class="banner-title">认证流程</div>
+                                <div class="banner-desc">规范程序，透明公正</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="banner-dots">
+                        <span class="banner-dot active" onclick="currentSlide(1)"></span>
+                        <span class="banner-dot" onclick="currentSlide(2)"></span>
+                        <span class="banner-dot" onclick="currentSlide(3)"></span>
+                    </div>
+                    <button class="back-btn" onclick="goBack()">← 返回</button>
+                </div>
+
+                <!-- 内容 -->
+                <div class="content">
+                    <!-- 认证标准 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">📊</div>
+                            认证标准
+                        </div>
+                        <div class="standard-grid">
+                            <div class="standard-card">
+                                <div class="standard-icon">🌱</div>
+                                <div class="standard-name">土壤标准</div>
+                                <div class="standard-desc">无化学污染，有机质含量≥3%</div>
+                            </div>
+                            <div class="standard-card">
+                                <div class="standard-icon">💧</div>
+                                <div class="standard-name">水质标准</div>
+                                <div class="standard-desc">符合国家饮用水标准</div>
+                            </div>
+                            <div class="standard-card">
+                                <div class="standard-icon">🌿</div>
+                                <div class="standard-name">种植标准</div>
+                                <div class="standard-desc">禁止使用化学农药和化肥</div>
+                            </div>
+                            <div class="standard-card">
+                                <div class="standard-icon">📦</div>
+                                <div class="standard-name">加工标准</div>
+                                <div class="standard-desc">无添加剂，保持天然特性</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 认证流程 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">🔄</div>
+                            认证流程
+                        </div>
+                        <div class="process-list">
+                            <div class="process-item">
+                                <div class="process-number">1</div>
+                                <div class="process-content">
+                                    <div class="process-title">申请提交</div>
+                                    <div class="process-desc">提交认证申请表和相关材料</div>
+                                </div>
+                            </div>
+                            <div class="process-item">
+                                <div class="process-number">2</div>
+                                <div class="process-content">
+                                    <div class="process-title">材料审核</div>
+                                    <div class="process-desc">认证机构审核申请材料</div>
+                                </div>
+                            </div>
+                            <div class="process-item">
+                                <div class="process-number">3</div>
+                                <div class="process-content">
+                                    <div class="process-title">现场检查</div>
+                                    <div class="process-desc">专家实地检查生产基地</div>
+                                </div>
+                            </div>
+                            <div class="process-item">
+                                <div class="process-number">4</div>
+                                <div class="process-content">
+                                    <div class="process-title">样品检测</div>
+                                    <div class="process-desc">对产品进行实验室检测</div>
+                                </div>
+                            </div>
+                            <div class="process-item">
+                                <div class="process-number">5</div>
+                                <div class="process-content">
+                                    <div class="process-title">认证决定</div>
+                                    <div class="process-desc">综合评估后做出认证决定</div>
+                                </div>
+                            </div>
+                            <div class="process-item">
+                                <div class="process-number">6</div>
+                                <div class="process-content">
+                                    <div class="process-title">证书颁发</div>
+                                    <div class="process-desc">颁发有机产品认证证书</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 基本要求 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">✅</div>
+                            基本要求
+                        </div>
+                        <div class="requirement-list">
+                            <div class="requirement-item">
+                                <div class="requirement-icon">🌍</div>
+                                <div class="requirement-content">
+                                    <div class="requirement-title">环境要求</div>
+                                    <div class="requirement-desc">生产基地远离污染源，生态环境良好，土壤、水质、大气符合有机生产要求</div>
+                                </div>
+                            </div>
+                            <div class="requirement-item">
+                                <div class="requirement-icon">⏰</div>
+                                <div class="requirement-content">
+                                    <div class="requirement-title">转换期要求</div>
+                                    <div class="requirement-desc">新开垦或长期撂荒的土地，需经过至少12个月的转换期</div>
+                                </div>
+                            </div>
+                            <div class="requirement-item">
+                                <div class="requirement-icon">🌱</div>
+                                <div class="requirement-content">
+                                    <div class="requirement-title">种子要求</div>
+                                    <div class="requirement-desc">优先使用有机种子，禁止使用转基因种子和经化学处理的种子</div>
+                                </div>
+                            </div>
+                            <div class="requirement-item">
+                                <div class="requirement-icon">🐛</div>
+                                <div class="requirement-content">
+                                    <div class="requirement-title">病虫害防治</div>
+                                    <div class="requirement-desc">采用生物防治、物理防治等非化学方法，禁止使用化学农药</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 认证机构 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">🏛️</div>
+                            认证机构
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>🏢</span>
+                                权威机构
+                            </div>
+                            <div class="tip-content">
+                                中国有机产品认证机构包括中绿华夏有机食品认证中心、南京国环有机产品认证中心等，均获得国家认监委批准。
+                            </div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>🌍</span>
+                                国际认证
+                            </div>
+                            <div class="tip-content">
+                                支持国际有机认证标准，如欧盟有机认证、美国USDA有机认证、日本JAS有机认证等。
+                            </div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>📋</span>
+                                认证范围
+                            </div>
+                            <div class="tip-content">
+                                涵盖有机种植、有机养殖、有机加工、有机贸易等全产业链认证服务。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 注意事项 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">⚠️</div>
+                            注意事项
+                        </div>
+                        <div class="requirement-list">
+                            <div class="requirement-item">
+                                <div class="requirement-icon">📅</div>
+                                <div class="requirement-content">
+                                    <div class="requirement-title">证书有效期</div>
+                                    <div class="requirement-desc">有机认证证书有效期为1年，到期前需重新申请认证</div>
+                                </div>
+                            </div>
+                            <div class="requirement-item">
+                                <div class="requirement-icon">🔍</div>
+                                <div class="requirement-content">
+                                    <div class="requirement-title">监督检查</div>
+                                    <div class="requirement-desc">认证机构会定期进行监督检查，确保持续符合有机标准</div>
+                                </div>
+                            </div>
+                            <div class="requirement-item">
+                                <div class="requirement-icon">📝</div>
+                                <div class="requirement-content">
+                                    <div class="requirement-title">记录要求</div>
+                                    <div class="requirement-desc">必须建立完整的生产记录和销售记录，确保可追溯性</div>
+                                </div>
+                            </div>
+                            <div class="requirement-item">
+                                <div class="requirement-icon">🏷️</div>
+                                <div class="requirement-content">
+                                    <div class="requirement-title">标识使用</div>
+                                    <div class="requirement-desc">获得认证后可使用有机产品标识，但需严格按照规定使用</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 底部导航 -->
+                <div class="bottom-nav">
+                    <div class="nav-item">
+                        <div class="nav-icon">🏠</div>
+                        <div>主页</div>
+                    </div>
+                    <div class="nav-item">
+                        <div class="nav-icon">🛒</div>
+                        <div>商城</div>
+                    </div>
+                    <div class="nav-item">
+                        <div class="nav-icon">💬</div>
+                        <div>消息</div>
+                    </div>
+                    <div class="nav-item active">
+                        <div class="nav-icon">👤</div>
+                        <div>我的</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentBanner = 0;
+        const banners = document.querySelectorAll('.banner-slide');
+        const dots = document.querySelectorAll('.banner-dot');
+
+        // 轮播图切换
+        function currentSlide(n) {
+            showSlide(currentBanner = n - 1);
+        }
+
+        function showSlide(n) {
+            // 隐藏所有轮播图
+            banners.forEach(banner => banner.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            // 显示当前轮播图
+            if (n >= banners.length) currentBanner = 0;
+            if (n < 0) currentBanner = banners.length - 1;
+            
+            banners[currentBanner].classList.add('active');
+            dots[currentBanner].classList.add('active');
+        }
+
+        // 自动轮播
+        function autoSlide() {
+            currentBanner++;
+            showSlide(currentBanner);
+        }
+
+        // 启动自动轮播
+        setInterval(autoSlide, 3000);
+
+        function goBack() {
+            window.parent.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
+
+

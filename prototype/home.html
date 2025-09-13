@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>有机生活小程序首页</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+        .phone-frame {
+            width: 393px;
+            height: 852px;
+            background: #000;
+            border-radius: 40px;
+            padding: 8px;
+            margin: 20px auto;
+            box-shadow: 0 0 30px rgba(0,0,0,0.3);
+        }
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+        }
+        .status-bar {
+            height: 44px;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .header {
+            background: linear-gradient(135deg, #81c784 0%, #66bb6a 100%);
+            padding: 20px;
+            color: white;
+        }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .header-title {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+        .header-icon {
+            font-size: 20px;
+            cursor: pointer;
+        }
+        .search-bar {
+            background: rgba(255,255,255,0.2);
+            border-radius: 25px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .search-input {
+            background: transparent;
+            border: none;
+            color: white;
+            flex: 1;
+            font-size: 14px;
+        }
+        .search-input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+        .content {
+            height: calc(100% - 200px);
+            overflow-y: auto;
+            padding: 0;
+            position: relative;
+        }
+        .content-section {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #f5f5f5;
+            z-index: 10;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .back-to-home {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 14px;
+            color: #66bb6a;
+            cursor: pointer;
+            z-index: 100;
+            display: none;
+        }
+        .back-to-home.show {
+            display: block;
+        }
+        .banner-container {
+            position: relative;
+            margin: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .banner-slide {
+            display: none;
+            position: relative;
+        }
+        .banner-slide.active {
+            display: block;
+        }
+        .banner-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(45deg, #a5d6a7, #81c784);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            font-weight: bold;
+        }
+        .banner-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+        .banner-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+        }
+        .banner-dot.active {
+            background: white;
+        }
+        .section {
+            margin: 20px;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        .section-more {
+            font-size: 14px;
+            color: #66bb6a;
+            cursor: pointer;
+        }
+        .ad-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .ad-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 15px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .ad-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .ad-image {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .ad-content {
+            text-align: center;
+        }
+        .ad-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .ad-desc {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        .ad-tag {
+            background: #ff6b6b;
+            color: white;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        .expert-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .expert-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 15px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .expert-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .expert-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            flex-shrink: 0;
+        }
+        .expert-info {
+            flex: 1;
+        }
+        .expert-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 3px;
+        }
+        .expert-title {
+            font-size: 12px;
+            color: #66bb6a;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .expert-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .expert-tag {
+            background: #f1f8e9;
+            color: #66bb6a;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        .encyclopedia-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        .encyclopedia-item {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .encyclopedia-item:hover {
+            transform: translateY(-2px);
+        }
+        .encyclopedia-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 10px;
+            color: white;
+        }
+        .encyclopedia-title {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+        .policy-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .policy-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: #f1f8e9;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .policy-item:hover {
+            background: #e8f5e8;
+        }
+        .policy-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            flex-shrink: 0;
+        }
+        .policy-content {
+            flex: 1;
+        }
+        .policy-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .policy-desc {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+        }
+        .policy-arrow {
+            font-size: 16px;
+            color: #999;
+        }
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+        }
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .nav-item.active {
+            color: #66bb6a;
+        }
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        .nav-title {
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="phone-screen">
+            <!-- 状态栏 -->
+            <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 📶 📶 🔋</span>
+            </div>
+            
+            <!-- 头部 -->
+            <div class="header">
+                <div class="header-top">
+                    <div class="header-title">有机生活</div>
+                    <div class="header-actions">
+                        <div class="header-icon">🔔</div>
+                        <div class="header-icon">👤</div>
+                    </div>
+                </div>
+                <div class="search-bar">
+                    <div>🔍</div>
+                    <input type="text" class="search-input" placeholder="搜索有机产品、百科知识...">
+                </div>
+            </div>
+            
+            <!-- 内容区域 -->
+            <div class="content">
+                <!-- 首页内容 -->
+                <div id="homeContent" class="content-section active">
+                    <!-- 轮播图 -->
+                <div class="banner-container">
+                    <div class="banner-slide active">
+                        <div class="banner-image">
+                            🌱 有机蔬菜节
+                        </div>
+                    </div>
+                    <div class="banner-slide">
+                        <div class="banner-image" style="background: linear-gradient(45deg, #c8e6c9, #a5d6a7);">
+                            🥕 新鲜直达
+                        </div>
+                    </div>
+                    <div class="banner-slide">
+                        <div class="banner-image" style="background: linear-gradient(45deg, #a5d6a7, #81c784);">
+                            🎁 积分兑换
+                        </div>
+                    </div>
+                    <div class="banner-dots">
+                        <div class="banner-dot active" onclick="switchBanner(0)"></div>
+                        <div class="banner-dot" onclick="switchBanner(1)"></div>
+                        <div class="banner-dot" onclick="switchBanner(2)"></div>
+                    </div>
+                </div>
+
+
+                <!-- 广告板块 -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">精选推荐</div>
+                        <div class="section-more" onclick="goToRecommendations()">更多 ></div>
+                    </div>
+                    <div class="ad-grid">
+                        <div class="ad-item" onclick="goToOrganicFarm()">
+                            <div class="ad-image">🌾</div>
+                            <div class="ad-content">
+                                <div class="ad-title">有机农场直供</div>
+                                <div class="ad-desc">新鲜直达，品质保证</div>
+                                <div class="ad-tag">限时优惠</div>
+                            </div>
+                        </div>
+                        <div class="ad-item" onclick="goToSeasonalProducts()">
+                            <div class="ad-image">🍅</div>
+                            <div class="ad-content">
+                                <div class="ad-title">当季热销</div>
+                                <div class="ad-desc">应季蔬菜，营养丰富</div>
+                                <div class="ad-tag">热销推荐</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 专家团队 -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">专家团队</div>
+                        <div class="section-more" onclick="goToExpertTeam()">更多 ></div>
+                    </div>
+                    <div class="expert-grid">
+                        <div class="expert-item" onclick="goToExpertProfile()">
+                            <div class="expert-avatar">👨‍🌾</div>
+                            <div class="expert-info">
+                                <div class="expert-name">张教授</div>
+                                <div class="expert-title">有机农业专家</div>
+                                <div class="expert-tags">
+                                    <span class="expert-tag">土壤改良</span>
+                                    <span class="expert-tag">有机认证</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="expert-item" onclick="goToExpertProfile()">
+                            <div class="expert-avatar">👩‍🔬</div>
+                            <div class="expert-info">
+                                <div class="expert-name">李博士</div>
+                                <div class="expert-title">植物营养专家</div>
+                                <div class="expert-tags">
+                                    <span class="expert-tag">植物营养</span>
+                                    <span class="expert-tag">有机肥料</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 有机百科 -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">有机百科</div>
+                        <div class="section-more" onclick="goToEncyclopedia()">更多 ></div>
+                    </div>
+                    <div class="encyclopedia-grid">
+                        <div class="encyclopedia-item" onclick="goToOrganicVegetables()">
+                            <div class="encyclopedia-icon">🥬</div>
+                            <div class="encyclopedia-title">有机蔬菜</div>
+                        </div>
+                        <div class="encyclopedia-item" onclick="goToOrganicFruits()">
+                            <div class="encyclopedia-icon">🍎</div>
+                            <div class="encyclopedia-title">有机水果</div>
+                        </div>
+                        <div class="encyclopedia-item" onclick="goToNutritionKnowledge()">
+                            <div class="encyclopedia-icon">💊</div>
+                            <div class="encyclopedia-title">营养知识</div>
+                        </div>
+                        <div class="encyclopedia-item" onclick="goToOrganicCooking()">
+                            <div class="encyclopedia-icon">👨‍🍳</div>
+                            <div class="encyclopedia-title">有机烹饪</div>
+                        </div>
+                        <div class="encyclopedia-item" onclick="goToStorageMethods()">
+                            <div class="encyclopedia-icon">❄️</div>
+                            <div class="encyclopedia-title">储存方法</div>
+                        </div>
+                        <div class="encyclopedia-item" onclick="goToHealthyLifestyle()">
+                            <div class="encyclopedia-icon">💚</div>
+                            <div class="encyclopedia-title">健康生活</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 政策指南 -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">政策指南</div>
+                        <div class="section-more" onclick="goToPolicy()">更多 ></div>
+                    </div>
+                    <div class="policy-list">
+                        <div class="policy-item" onclick="goToOrganicCertification()">
+                            <div class="policy-icon">🌿</div>
+                            <div class="policy-content">
+                                <div class="policy-title">有机认证标准</div>
+                                <div class="policy-desc">了解有机产品的认证流程和标准要求</div>
+                            </div>
+                            <div class="policy-arrow">></div>
+                        </div>
+                        <div class="policy-item" onclick="goToAgriculturalSubsidies()">
+                            <div class="policy-icon">💰</div>
+                            <div class="policy-content">
+                                <div class="policy-title">农业补贴政策</div>
+                                <div class="policy-desc">查看最新的农业补贴和扶持政策</div>
+                            </div>
+                            <div class="policy-arrow">></div>
+                        </div>
+                        <div class="policy-item" onclick="goToFoodSafetyRegulations()">
+                            <div class="policy-icon">🛡️</div>
+                            <div class="policy-content">
+                                <div class="policy-title">食品安全法规</div>
+                                <div class="policy-desc">了解食品安全相关的法律法规</div>
+                            </div>
+                            <div class="policy-arrow">></div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                
+        <!-- 专家团队内容 -->
+        <div id="expertTeamContent" class="content-section">
+            <div style="padding: 20px; height: 100%; overflow-y: auto;">
+                        <div style="text-align: center; margin-bottom: 30px; position: relative;">
+                            <button class="back-to-home show" onclick="backToHome()">← 返回首页</button>
+                            <div style="font-size: 24px; font-weight: bold; color: #333; margin-bottom: 10px;">专家团队</div>
+                            <div style="font-size: 14px; color: #666;">专业指导，科学种植</div>
+                        </div>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 20px;">
+                            <div style="background: white; border-radius: 16px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); cursor: pointer; transition: transform 0.3s ease;" onclick="goToExpertProfile()" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white;">👨‍🌾</div>
+                                    <div style="flex: 1;">
+                                        <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 5px;">张教授</div>
+                                        <div style="font-size: 14px; color: #66bb6a; font-weight: 500;">有机农业专家</div>
+                                        <div style="font-size: 12px; color: #666; margin-top: 3px;">中国农业大学 · 15年经验</div>
+                                    </div>
+                                </div>
+                                <div style="font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 15px;">
+                                    专注于有机蔬菜种植技术研究，在土壤改良、病虫害防治方面有丰富经验。曾主持多项国家级有机农业项目。
+                                </div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                                    <span style="background: #f1f8e9; color: #66bb6a; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500;">土壤改良</span>
+                                    <span style="background: #f1f8e9; color: #66bb6a; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500;">有机认证</span>
+                                    <span style="background: #f1f8e9; color: #66bb6a; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500;">病虫害防治</span>
+                                </div>
+                            </div>
+                            
+                            <div style="background: white; border-radius: 16px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); cursor: pointer; transition: transform 0.3s ease;" onclick="goToExpertProfile()" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white;">👩‍🔬</div>
+                                    <div style="flex: 1;">
+                                        <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 5px;">李博士</div>
+                                        <div style="font-size: 14px; color: #66bb6a; font-weight: 500;">植物营养专家</div>
+                                        <div style="font-size: 12px; color: #666; margin-top: 3px;">中科院植物所 · 12年经验</div>
+                                    </div>
+                                </div>
+                                <div style="font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 15px;">
+                                    研究植物营养与有机肥料应用，擅长作物营养诊断和有机肥配方设计，帮助农户提高作物品质和产量。
+                                </div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                                    <span style="background: #f1f8e9; color: #66bb6a; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500;">植物营养</span>
+                                    <span style="background: #f1f8e9; color: #66bb6a; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500;">有机肥料</span>
+                                    <span style="background: #f1f8e9; color: #66bb6a; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500;">营养诊断</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+        <!-- 百科内容 -->
+        <div id="encyclopediaContent" class="content-section">
+            <div style="padding: 20px; height: 100%; overflow-y: auto;">
+                        <div style="text-align: center; margin-bottom: 30px; position: relative;">
+                            <button class="back-to-home show" onclick="backToHome()">← 返回首页</button>
+                            <div style="font-size: 24px; font-weight: bold; color: #333; margin-bottom: 10px;">有机百科</div>
+                            <div style="font-size: 14px; color: #666;">科学知识，健康生活</div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 25px;">
+                            <div style="background: white; border-radius: 16px; padding: 20px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.08);">
+                                <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white; margin: 0 auto 15px;">🥬</div>
+                                <div style="font-size: 16px; font-weight: bold; color: #333; margin-bottom: 5px;">有机蔬菜</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">种植技术、营养价值、选购指南</div>
+                            </div>
+                            <div style="background: white; border-radius: 16px; padding: 20px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.08);">
+                                <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white; margin: 0 auto 15px;">🍎</div>
+                                <div style="font-size: 16px; font-weight: bold; color: #333; margin-bottom: 5px;">有机水果</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">品种介绍、保存方法、食用建议</div>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                            <div style="font-size: 20px;">🔥</div>
+                            <div style="font-size: 18px; font-weight: bold; color: #333;">热门文章</div>
+                        </div>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <div style="background: white; border-radius: 12px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+                                    <div style="width: 40px; height: 40px; background: #f1f8e9; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px;">🌱</div>
+                                    <div style="flex: 1;">
+                                        <div style="font-size: 15px; font-weight: 500; color: #333; margin-bottom: 3px;">有机食品的营养价值分析</div>
+                                        <div style="font-size: 12px; color: #999;">阅读量 2.3万 · 2天前</div>
+                                    </div>
+                                </div>
+                                <div style="font-size: 13px; color: #666; line-height: 1.5;">
+                                    深入分析有机食品与传统食品在营养成分上的差异，科学解读有机食品的健康价值...
+                                </div>
+                            </div>
+                            
+                            <div style="background: white; border-radius: 12px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+                                    <div style="width: 40px; height: 40px; background: #f1f8e9; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px;">🌍</div>
+                                    <div style="flex: 1;">
+                                        <div style="font-size: 15px; font-weight: 500; color: #333; margin-bottom: 3px;">如何判断土壤是否健康</div>
+                                        <div style="font-size: 12px; color: #999;">阅读量 1.8万 · 3天前</div>
+                                    </div>
+                                </div>
+                                <div style="font-size: 13px; color: #666; line-height: 1.5;">
+                                    从土壤颜色、质地、生物活性等多个维度，教你识别健康土壤的特征...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+        <!-- 政策内容 -->
+        <div id="policyContent" class="content-section">
+            <div style="padding: 20px; height: 100%; overflow-y: auto;">
+                        <div style="text-align: center; margin-bottom: 30px; position: relative;">
+                            <button class="back-to-home show" onclick="backToHome()">← 返回首页</button>
+                            <div style="font-size: 24px; font-weight: bold; color: #333; margin-bottom: 10px;">政策指南</div>
+                            <div style="font-size: 14px; color: #666;">权威政策，及时解读</div>
+                        </div>
+                        
+                        <div style="margin-bottom: 25px;">
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                                <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white;">🌿</div>
+                                <div style="font-size: 18px; font-weight: bold; color: #333;">有机认证标准</div>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 12px;">
+                                <div style="background: white; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+                                        <div style="width: 36px; height: 36px; background: #f1f8e9; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px;">📋</div>
+                                        <div style="flex: 1;">
+                                            <div style="font-size: 15px; font-weight: 500; color: #333; margin-bottom: 3px;">有机产品认证管理办法</div>
+                                            <div style="font-size: 12px; color: #999;">国家认监委 · 2023年修订</div>
+                                        </div>
+                                    </div>
+                                    <div style="font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 10px;">
+                                        规定了有机产品认证的基本要求、认证程序、监督管理等内容，是从事有机产品认证的重要依据。
+                                    </div>
+                                    <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                                        <span style="background: #e8f5e8; color: #66bb6a; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 500;">认证管理</span>
+                                        <span style="background: #e8f5e8; color: #66bb6a; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 500;">标准规范</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 25px;">
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                                <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white;">💰</div>
+                                <div style="font-size: 18px; font-weight: bold; color: #333;">农业补贴政策</div>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 12px;">
+                                <div style="background: white; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+                                        <div style="width: 36px; height: 36px; background: #f1f8e9; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px;">🌱</div>
+                                        <div style="flex: 1;">
+                                            <div style="font-size: 15px; font-weight: 500; color: #333; margin-bottom: 3px;">有机农业发展扶持政策</div>
+                                            <div style="font-size: 12px; color: #999;">农业农村部 · 2024年更新 <span style="background: #ff6b6b; color: white; font-size: 10px; padding: 2px 6px; border-radius: 10px; margin-left: 5px;">新</span></div>
+                                        </div>
+                                    </div>
+                                    <div style="font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 10px;">
+                                        支持有机农业发展的财政补贴、税收优惠、技术指导等政策措施，促进有机农业健康发展。
+                                    </div>
+                                    <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                                        <span style="background: #e8f5e8; color: #66bb6a; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 500;">财政补贴</span>
+                                        <span style="background: #e8f5e8; color: #66bb6a; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 500;">税收优惠</span>
+                                        <span style="background: #e8f5e8; color: #66bb6a; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 500;">技术扶持</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部导航 -->
+            <div class="bottom-nav">
+                <div class="nav-item active">
+                    <div class="nav-icon">🏠</div>
+                    <div class="nav-title">主页</div>
+                </div>
+                <div class="nav-item" onclick="goToPage('shop')">
+                    <div class="nav-icon">🛒</div>
+                    <div class="nav-title">商城</div>
+                </div>
+                <div class="nav-item" onclick="switchNav('messages')">
+                    <div class="nav-icon">💬</div>
+                    <div class="nav-title">消息</div>
+                </div>
+                <div class="nav-item" onclick="switchNav('profile')">
+                    <div class="nav-icon">👤</div>
+                    <div class="nav-title">我的</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 精选推荐内容 -->
+        <div id="recommendationsContent" class="content-section">
+            <div style="padding: 20px; height: 100%; overflow-y: auto;">
+                <div style="text-align: center; margin-bottom: 30px; position: relative;">
+                    <button class="back-to-home show" onclick="backToHome()">← 返回首页</button>
+                    <div style="font-size: 24px; font-weight: bold; color: #333; margin-bottom: 10px;">精选推荐</div>
+                    <div style="font-size: 14px; color: #666;">为您精心挑选的优质有机产品</div>
+                </div>
+                
+                <!-- 热销推荐 -->
+                <div style="margin-bottom: 25px;">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white;">🔥</div>
+                        <div style="font-size: 18px; font-weight: bold; color: #333;">热销推荐</div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                        <div style="background: white; border-radius: 16px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="background: linear-gradient(135deg, #ff6b6b, #ff5252); color: white; font-size: 10px; padding: 3px 8px; border-radius: 12px; display: inline-block; margin-bottom: 10px; font-weight: 500;">热销</div>
+                            <div style="font-size: 28px; margin-bottom: 10px; text-align: center;">🥬</div>
+                            <div style="font-size: 15px; font-weight: bold; color: #333; margin-bottom: 6px; text-align: center;">有机小白菜</div>
+                            <div style="font-size: 12px; color: #666; margin-bottom: 10px; text-align: center; line-height: 1.4;">新鲜采摘，无农药残留</div>
+                            <div style="font-size: 17px; font-weight: bold; color: #66bb6a; margin-bottom: 6px; text-align: center;">¥12.8/斤</div>
+                            <div style="font-size: 11px; color: #ff9800; text-align: center; font-weight: 500;">购买可得 12 积分</div>
+                        </div>
+                        <div style="background: white; border-radius: 16px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="background: linear-gradient(135deg, #66bb6a, #4caf50); color: white; font-size: 10px; padding: 3px 8px; border-radius: 12px; display: inline-block; margin-bottom: 10px; font-weight: 500;">推荐</div>
+                            <div style="font-size: 28px; margin-bottom: 10px; text-align: center;">🍅</div>
+                            <div style="font-size: 15px; font-weight: bold; color: #333; margin-bottom: 6px; text-align: center;">有机番茄</div>
+                            <div style="font-size: 12px; color: #666; margin-bottom: 10px; text-align: center; line-height: 1.4;">自然成熟，口感鲜美</div>
+                            <div style="font-size: 17px; font-weight: bold; color: #66bb6a; margin-bottom: 6px; text-align: center;">¥18.6/斤</div>
+                            <div style="font-size: 11px; color: #ff9800; text-align: center; font-weight: 500;">购买可得 18 积分</div>
+                        </div>
+                        <div style="background: white; border-radius: 16px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="background: linear-gradient(135deg, #ff9800, #f57c00); color: white; font-size: 10px; padding: 3px 8px; border-radius: 12px; display: inline-block; margin-bottom: 10px; font-weight: 500;">新品</div>
+                            <div style="font-size: 28px; margin-bottom: 10px; text-align: center;">🥕</div>
+                            <div style="font-size: 15px; font-weight: bold; color: #333; margin-bottom: 6px; text-align: center;">有机胡萝卜</div>
+                            <div style="font-size: 12px; color: #666; margin-bottom: 10px; text-align: center; line-height: 1.4;">营养丰富，甜脆可口</div>
+                            <div style="font-size: 17px; font-weight: bold; color: #66bb6a; margin-bottom: 6px; text-align: center;">¥15.2/斤</div>
+                            <div style="font-size: 11px; color: #ff9800; text-align: center; font-weight: 500;">购买可得 15 积分</div>
+                        </div>
+                        <div style="background: white; border-radius: 16px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="background: linear-gradient(135deg, #9c27b0, #7b1fa2); color: white; font-size: 10px; padding: 3px 8px; border-radius: 12px; display: inline-block; margin-bottom: 10px; font-weight: 500;">特价</div>
+                            <div style="font-size: 28px; margin-bottom: 10px; text-align: center;">🥒</div>
+                            <div style="font-size: 15px; font-weight: bold; color: #333; margin-bottom: 6px; text-align: center;">有机黄瓜</div>
+                            <div style="font-size: 12px; color: #666; margin-bottom: 10px; text-align: center; line-height: 1.4;">清脆爽口，适合生食</div>
+                            <div style="font-size: 17px; font-weight: bold; color: #66bb6a; margin-bottom: 6px; text-align: center;">¥9.8/斤</div>
+                            <div style="font-size: 11px; color: #ff9800; text-align: center; font-weight: 500;">购买可得 9 积分</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 营养搭配 -->
+                <div style="margin-bottom: 25px;">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white;">🥗</div>
+                        <div style="font-size: 18px; font-weight: bold; color: #333;">营养搭配</div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                        <div style="background: white; border-radius: 16px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="background: linear-gradient(135deg, #66bb6a, #4caf50); color: white; font-size: 10px; padding: 3px 8px; border-radius: 12px; display: inline-block; margin-bottom: 10px; font-weight: 500;">套餐</div>
+                            <div style="font-size: 28px; margin-bottom: 10px; text-align: center;">🥬</div>
+                            <div style="font-size: 15px; font-weight: bold; color: #333; margin-bottom: 6px; text-align: center;">蔬菜营养套餐</div>
+                            <div style="font-size: 12px; color: #666; margin-bottom: 10px; text-align: center; line-height: 1.4;">多种蔬菜搭配，营养均衡</div>
+                            <div style="font-size: 17px; font-weight: bold; color: #66bb6a; margin-bottom: 6px; text-align: center;">¥68.0/套</div>
+                            <div style="font-size: 11px; color: #ff9800; text-align: center; font-weight: 500;">购买可得 68 积分</div>
+                        </div>
+                        <div style="background: white; border-radius: 16px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="background: linear-gradient(135deg, #ff9800, #f57c00); color: white; font-size: 10px; padding: 3px 8px; border-radius: 12px; display: inline-block; margin-bottom: 10px; font-weight: 500;">组合</div>
+                            <div style="font-size: 28px; margin-bottom: 10px; text-align: center;">🍎</div>
+                            <div style="font-size: 15px; font-weight: bold; color: #333; margin-bottom: 6px; text-align: center;">水果健康组合</div>
+                            <div style="font-size: 12px; color: #666; margin-bottom: 10px; text-align: center; line-height: 1.4;">精选时令水果，维C丰富</div>
+                            <div style="font-size: 17px; font-weight: bold; color: #66bb6a; margin-bottom: 6px; text-align: center;">¥88.0/套</div>
+                            <div style="font-size: 11px; color: #ff9800; text-align: center; font-weight: 500;">购买可得 88 积分</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 有机农场直供内容 -->
+        <div id="organicFarmContent" class="content-section">
+            <div style="padding: 20px; height: 100%; overflow-y: auto;">
+                <div style="text-align: center; margin-bottom: 30px; position: relative;">
+                    <button class="back-to-home show" onclick="backToHome()">← 返回首页</button>
+                    <div style="font-size: 24px; font-weight: bold; color: #333; margin-bottom: 10px;">有机农场直供</div>
+                    <div style="font-size: 14px; color: #666;">新鲜直达，品质保证</div>
+                </div>
+                
+                <!-- 农场介绍 -->
+                <div style="background: linear-gradient(135deg, #f8fff8, #f1f8e9); border-radius: 16px; padding: 24px; margin-bottom: 24px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); border: 1px solid #e8f5e8;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;">
+                        <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; color: white; box-shadow: 0 4px 12px rgba(129, 199, 132, 0.3);">🌾</div>
+                        <div style="font-size: 20px; font-weight: bold; color: #333;">绿野有机农场</div>
+                    </div>
+                    <div style="font-size: 15px; color: #666; line-height: 1.7; margin-bottom: 18px; text-align: justify;">
+                        我们是一家专业的有机农场，拥有10年有机种植经验，严格按照国家有机标准生产，确保每一份产品都安全、健康、营养。从种子到餐桌，全程可追溯。
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        <span style="background: linear-gradient(135deg, #e8f5e8, #c8e6c9); color: #2e7d32; font-size: 13px; padding: 6px 14px; border-radius: 25px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">有机认证</span>
+                        <span style="background: linear-gradient(135deg, #e8f5e8, #c8e6c9); color: #2e7d32; font-size: 13px; padding: 6px 14px; border-radius: 25px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">无农药</span>
+                        <span style="background: linear-gradient(135deg, #e8f5e8, #c8e6c9); color: #2e7d32; font-size: 13px; padding: 6px 14px; border-radius: 25px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">新鲜直达</span>
+                        <span style="background: linear-gradient(135deg, #e8f5e8, #c8e6c9); color: #2e7d32; font-size: 13px; padding: 6px 14px; border-radius: 25px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">品质保证</span>
+                    </div>
+                </div>
+                
+                <!-- 农场直供产品 -->
+                <div style="margin-bottom: 25px;">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white;">🥬</div>
+                        <div style="font-size: 18px; font-weight: bold; color: #333;">农场直供蔬菜</div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                        <div style="background: white; border-radius: 12px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                            <div style="background: #66bb6a; color: white; font-size: 10px; padding: 2px 6px; border-radius: 8px; display: inline-block; margin-bottom: 8px;">直供</div>
+                            <div style="font-size: 24px; margin-bottom: 8px;">🥬</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">有机小白菜</div>
+                            <div style="font-size: 12px; color: #666; margin-bottom: 8px;">当日采摘，新鲜直达</div>
+                            <div style="font-size: 16px; font-weight: bold; color: #66bb6a; margin-bottom: 5px;">¥12.8/斤</div>
+                            <div style="font-size: 11px; color: #ff9800;">购买可得 12 积分</div>
+                        </div>
+                        <div style="background: white; border-radius: 12px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                            <div style="background: #66bb6a; color: white; font-size: 10px; padding: 2px 6px; border-radius: 8px; display: inline-block; margin-bottom: 8px;">直供</div>
+                            <div style="font-size: 24px; margin-bottom: 8px;">🥕</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">有机胡萝卜</div>
+                            <div style="font-size: 12px; color: #666; margin-bottom: 8px;">自然生长，营养丰富</div>
+                            <div style="font-size: 16px; font-weight: bold; color: #66bb6a; margin-bottom: 5px;">¥15.2/斤</div>
+                            <div style="font-size: 11px; color: #ff9800;">购买可得 15 积分</div>
+                        </div>
+                        <div style="background: white; border-radius: 12px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                            <div style="background: #66bb6a; color: white; font-size: 10px; padding: 2px 6px; border-radius: 8px; display: inline-block; margin-bottom: 8px;">直供</div>
+                            <div style="font-size: 24px; margin-bottom: 8px;">🥒</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">有机黄瓜</div>
+                            <div style="font-size: 12px; color: #666; margin-bottom: 8px;">清脆爽口，无农药残留</div>
+                            <div style="font-size: 16px; font-weight: bold; color: #66bb6a; margin-bottom: 5px;">¥9.8/斤</div>
+                            <div style="font-size: 11px; color: #ff9800;">购买可得 9 积分</div>
+                        </div>
+                        <div style="background: white; border-radius: 12px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                            <div style="background: #66bb6a; color: white; font-size: 10px; padding: 2px 6px; border-radius: 8px; display: inline-block; margin-bottom: 8px;">直供</div>
+                            <div style="font-size: 24px; margin-bottom: 8px;">🍅</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">有机番茄</div>
+                            <div style="font-size: 12px; color: #666; margin-bottom: 8px;">自然成熟，口感鲜美</div>
+                            <div style="font-size: 16px; font-weight: bold; color: #66bb6a; margin-bottom: 5px;">¥18.6/斤</div>
+                            <div style="font-size: 11px; color: #ff9800;">购买可得 18 积分</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 当季热销内容 -->
+        <div id="seasonalProductsContent" class="content-section">
+            <div style="padding: 20px; height: 100%; overflow-y: auto;">
+                <div style="text-align: center; margin-bottom: 30px; position: relative;">
+                    <button class="back-to-home show" onclick="backToHome()">← 返回首页</button>
+                    <div style="font-size: 24px; font-weight: bold; color: #333; margin-bottom: 10px;">当季热销</div>
+                    <div style="font-size: 14px; color: #666;">应季蔬菜，营养丰富</div>
+                </div>
+                
+                <!-- 当季信息 -->
+                <div style="background: linear-gradient(135deg, #fff3e0, #ffe0b2); border-radius: 16px; padding: 24px; margin-bottom: 24px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); border: 1px solid #ffcc02; text-align: center;">
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 18px;">
+                        <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #ff9800, #f57c00); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; color: white; box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3);">🍅</div>
+                        <div style="font-size: 20px; font-weight: bold; color: #333;">春季当季蔬菜</div>
+                    </div>
+                    <div style="font-size: 15px; color: #666; line-height: 1.7; margin-bottom: 18px; text-align: justify;">
+                        春季是蔬菜生长的黄金季节，我们精选当季最新鲜的有机蔬菜，营养丰富，口感鲜美，让您享受春天的味道。每一份都经过严格筛选，确保品质。
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+                        <span style="background: linear-gradient(135deg, #fff3e0, #ffe0b2); color: #e65100; font-size: 13px; padding: 6px 14px; border-radius: 25px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">当季新鲜</span>
+                        <span style="background: linear-gradient(135deg, #fff3e0, #ffe0b2); color: #e65100; font-size: 13px; padding: 6px 14px; border-radius: 25px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">营养丰富</span>
+                        <span style="background: linear-gradient(135deg, #fff3e0, #ffe0b2); color: #e65100; font-size: 13px; padding: 6px 14px; border-radius: 25px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">口感鲜美</span>
+                        <span style="background: linear-gradient(135deg, #fff3e0, #ffe0b2); color: #e65100; font-size: 13px; padding: 6px 14px; border-radius: 25px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">有机种植</span>
+                    </div>
+                </div>
+                
+                <!-- 热销排行 -->
+                <div style="margin-bottom: 25px;">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white;">🔥</div>
+                        <div style="font-size: 18px; font-weight: bold; color: #333;">热销排行</div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                        <div style="background: white; border-radius: 12px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                            <div style="background: #ff4444; color: white; font-size: 10px; padding: 2px 6px; border-radius: 8px; display: inline-block; margin-bottom: 8px;">热销第1</div>
+                            <div style="font-size: 24px; margin-bottom: 8px;">🥬</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">有机小白菜</div>
+                            <div style="font-size: 12px; color: #666; margin-bottom: 8px;">春季当季，嫩绿鲜嫩</div>
+                            <div style="font-size: 16px; font-weight: bold; color: #66bb6a; margin-bottom: 5px;">¥12.8/斤</div>
+                            <div style="font-size: 11px; color: #ff9800;">购买可得 12 积分</div>
+                        </div>
+                        <div style="background: white; border-radius: 12px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                            <div style="background: #ff4444; color: white; font-size: 10px; padding: 2px 6px; border-radius: 8px; display: inline-block; margin-bottom: 8px;">热销第2</div>
+                            <div style="font-size: 24px; margin-bottom: 8px;">🥕</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">有机胡萝卜</div>
+                            <div style="font-size: 12px; color: #666; margin-bottom: 8px;">春季收获，甜脆可口</div>
+                            <div style="font-size: 16px; font-weight: bold; color: #66bb6a; margin-bottom: 5px;">¥15.2/斤</div>
+                            <div style="font-size: 11px; color: #ff9800;">购买可得 15 积分</div>
+                        </div>
+                        <div style="background: white; border-radius: 12px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                            <div style="background: #ff4444; color: white; font-size: 10px; padding: 2px 6px; border-radius: 8px; display: inline-block; margin-bottom: 8px;">热销第3</div>
+                            <div style="font-size: 24px; margin-bottom: 8px;">🥒</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">有机黄瓜</div>
+                            <div style="font-size: 12px; color: #666; margin-bottom: 8px;">春季新品，清脆爽口</div>
+                            <div style="font-size: 16px; font-weight: bold; color: #66bb6a; margin-bottom: 5px;">¥9.8/斤</div>
+                            <div style="font-size: 11px; color: #ff9800;">购买可得 9 积分</div>
+                        </div>
+                        <div style="background: white; border-radius: 12px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                            <div style="background: #ff4444; color: white; font-size: 10px; padding: 2px 6px; border-radius: 8px; display: inline-block; margin-bottom: 8px;">热销第4</div>
+                            <div style="font-size: 24px; margin-bottom: 8px;">🍅</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">有机番茄</div>
+                            <div style="font-size: 12px; color: #666; margin-bottom: 8px;">春季成熟，口感鲜美</div>
+                            <div style="font-size: 16px; font-weight: bold; color: #66bb6a; margin-bottom: 5px;">¥18.6/斤</div>
+                            <div style="font-size: 11px; color: #ff9800;">购买可得 18 积分</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 专家简介内容 -->
+        <div id="expertProfileContent" class="content-section">
+            <div style="padding: 20px; height: 100%; overflow-y: auto;">
+                <div style="text-align: center; margin-bottom: 30px; position: relative;">
+                    <button class="back-to-home show" onclick="backToHome()">← 返回首页</button>
+                    <div style="font-size: 24px; font-weight: bold; color: #333; margin-bottom: 10px;">专家简介</div>
+                    <div style="font-size: 14px; color: #666;">专业指导，科学种植</div>
+                </div>
+
+                <!-- 专家基本信息 -->
+                <div style="background: white; border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); text-align: center;">
+                    <div style="width: 100px; height: 100px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; color: white; margin: 0 auto 20px; box-shadow: 0 6px 20px rgba(129, 199, 132, 0.3);">👨‍🌾</div>
+                    <div style="font-size: 24px; font-weight: bold; color: #333; margin-bottom: 8px;">张教授</div>
+                    <div style="font-size: 16px; color: #66bb6a; font-weight: 500; margin-bottom: 12px;">有机农业专家</div>
+                    <div style="font-size: 14px; color: #666; margin-bottom: 15px;">中国农业大学 · 15年经验</div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;">
+                        <span style="background: linear-gradient(135deg, #e8f5e8, #c8e6c9); color: #2e7d32; font-size: 12px; padding: 6px 14px; border-radius: 20px; font-weight: 600;">土壤改良</span>
+                        <span style="background: linear-gradient(135deg, #e8f5e8, #c8e6c9); color: #2e7d32; font-size: 12px; padding: 6px 14px; border-radius: 20px; font-weight: 600;">有机认证</span>
+                        <span style="background: linear-gradient(135deg, #e8f5e8, #c8e6c9); color: #2e7d32; font-size: 12px; padding: 6px 14px; border-radius: 20px; font-weight: 600;">病虫害防治</span>
+                    </div>
+                </div>
+
+                <!-- 基本信息 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">📋</div>
+                        基本信息
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                        <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a;">🎓</div>
+                        <div style="flex: 1;">
+                            <div style="font-size: 12px; color: #999; margin-bottom: 3px;">学历</div>
+                            <div style="font-size: 14px; color: #333; font-weight: 500;">农学博士</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                        <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a;">🏛️</div>
+                        <div style="flex: 1;">
+                            <div style="font-size: 12px; color: #999; margin-bottom: 3px;">工作单位</div>
+                            <div style="font-size: 14px; color: #333; font-weight: 500;">中国农业大学农学院</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                        <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a;">⏰</div>
+                        <div style="flex: 1;">
+                            <div style="font-size: 12px; color: #999; margin-bottom: 3px;">从业年限</div>
+                            <div style="font-size: 14px; color: #333; font-weight: 500;">15年</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                        <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a;">📍</div>
+                        <div style="flex: 1;">
+                            <div style="font-size: 12px; color: #999; margin-bottom: 3px;">所在地区</div>
+                            <div style="font-size: 14px; color: #333; font-weight: 500;">北京市海淀区</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 专业领域 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">🔬</div>
+                        专业领域
+                    </div>
+                    <div style="font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 15px;">
+                        专注于有机蔬菜种植技术研究，在土壤改良、病虫害防治方面有丰富经验。曾主持多项国家级有机农业项目，发表学术论文30余篇。
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                        <span style="background: linear-gradient(135deg, #e8f5e8, #c8e6c9); color: #2e7d32; font-size: 12px; padding: 6px 14px; border-radius: 20px; font-weight: 600;">有机蔬菜种植</span>
+                        <span style="background: linear-gradient(135deg, #e8f5e8, #c8e6c9); color: #2e7d32; font-size: 12px; padding: 6px 14px; border-radius: 20px; font-weight: 600;">土壤改良技术</span>
+                        <span style="background: linear-gradient(135deg, #e8f5e8, #c8e6c9); color: #2e7d32; font-size: 12px; padding: 6px 14px; border-radius: 20px; font-weight: 600;">病虫害防治</span>
+                        <span style="background: linear-gradient(135deg, #e8f5e8, #c8e6c9); color: #2e7d32; font-size: 12px; padding: 6px 14px; border-radius: 20px; font-weight: 600;">有机认证指导</span>
+                        <span style="background: linear-gradient(135deg, #e8f5e8, #c8e6c9); color: #2e7d32; font-size: 12px; padding: 6px 14px; border-radius: 20px; font-weight: 600;">农业技术推广</span>
+                    </div>
+                </div>
+
+                <!-- 主要成就 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">🏆</div>
+                        主要成就
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 36px; height: 36px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; flex-shrink: 0;">📚</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 4px;">学术成果</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">发表SCI论文15篇，核心期刊论文20篇，获得国家发明专利3项</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 36px; height: 36px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; flex-shrink: 0;">🎯</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 4px;">项目经验</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">主持国家自然科学基金项目2项，参与国家重点研发计划项目3项</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 36px; height: 36px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; flex-shrink: 0;">🌱</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 4px;">技术推广</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">指导全国50+有机农场，累计推广面积超过10万亩</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 36px; height: 36px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; flex-shrink: 0;">🏅</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 4px;">荣誉奖项</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">获得"全国农业技术推广先进个人"、"有机农业突出贡献奖"等荣誉</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 联系方式 -->
+                <div style="background: linear-gradient(135deg, #f8fff8, #f1f8e9); border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border: 1px solid #e8f5e8;">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">📞</div>
+                        联系方式
+                    </div>
+                    <div style="font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 15px;">
+                        如需专业指导或技术咨询，欢迎通过以下方式联系专家。
+                    </div>
+                    <div style="display: flex; gap: 12px;">
+                        <button style="flex: 1; background: linear-gradient(135deg, #66bb6a, #4caf50); color: white; border: none; border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 500; cursor: pointer; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'" onclick="contactExpert('phone')">
+                            📞 电话咨询
+                        </button>
+                        <button style="flex: 1; background: linear-gradient(135deg, #ff9800, #f57c00); color: white; border: none; border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 500; cursor: pointer; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'" onclick="contactExpert('message')">
+                            💬 在线咨询
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 有机蔬菜内容 -->
+        <div id="organicVegetablesContent" class="content-section">
+            <div style="padding: 20px; height: 100%; overflow-y: auto;">
+                <div style="text-align: center; margin-bottom: 30px; position: relative;">
+                    <button class="back-to-home show" onclick="backToHome()">← 返回首页</button>
+                    <div style="font-size: 24px; font-weight: bold; color: #333; margin-bottom: 10px;">有机蔬菜</div>
+                    <div style="font-size: 14px; color: #666;">种植技术、营养价值、选购指南</div>
+                </div>
+
+                <!-- 常见有机蔬菜 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">🌱</div>
+                        常见有机蔬菜
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🥬</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">小白菜</div>
+                            <div style="font-size: 12px; color: #666;">富含维生素C和钙</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🥕</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">胡萝卜</div>
+                            <div style="font-size: 12px; color: #666;">富含胡萝卜素</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🍅</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">番茄</div>
+                            <div style="font-size: 12px; color: #666;">富含番茄红素</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🥒</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">黄瓜</div>
+                            <div style="font-size: 12px; color: #666;">水分充足，清热解暑</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 营养价值 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">💊</div>
+                        营养价值
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a; flex-shrink: 0;">🌿</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">无农药残留</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">不使用化学农药，避免农药残留对健康的危害</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a; flex-shrink: 0;">💪</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">营养更丰富</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">维生素、矿物质含量通常比普通蔬菜更高</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 有机水果内容 -->
+        <div id="organicFruitsContent" class="content-section">
+            <div style="padding: 20px; height: 100%; overflow-y: auto;">
+                <div style="text-align: center; margin-bottom: 30px; position: relative;">
+                    <button class="back-to-home show" onclick="backToHome()">← 返回首页</button>
+                    <div style="font-size: 24px; font-weight: bold; color: #333; margin-bottom: 10px;">有机水果</div>
+                    <div style="font-size: 14px; color: #666;">品种介绍、保存方法、食用建议</div>
+                </div>
+
+                <!-- 常见有机水果 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">🍓</div>
+                        常见有机水果
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🍎</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">苹果</div>
+                            <div style="font-size: 12px; color: #666;">富含膳食纤维和维生素C</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🍌</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">香蕉</div>
+                            <div style="font-size: 12px; color: #666;">富含钾元素，有助于心脏健康</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🍊</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">橙子</div>
+                            <div style="font-size: 12px; color: #666;">维生素C含量丰富</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🍇</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">葡萄</div>
+                            <div style="font-size: 12px; color: #666;">含有抗氧化物质花青素</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 保存方法 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">❄️</div>
+                        保存方法
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div style="background: linear-gradient(135deg, #e8f5e8, #c8e6c9); border-radius: 12px; padding: 15px; margin-bottom: 15px; border: 1px solid #66bb6a;">
+                            <div style="font-size: 14px; font-weight: bold; color: #2e7d32; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+                                <span>🌡️</span>
+                                温度控制
+                            </div>
+                            <div style="font-size: 13px; color: #666; line-height: 1.5;">
+                                大部分水果适宜在0-4℃的低温环境下保存，但香蕉、芒果等热带水果不宜冷藏。
+                            </div>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #e8f5e8, #c8e6c9); border-radius: 12px; padding: 15px; margin-bottom: 15px; border: 1px solid #66bb6a;">
+                            <div style="font-size: 14px; font-weight: bold; color: #2e7d32; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+                                <span>💧</span>
+                                湿度管理
+                            </div>
+                            <div style="font-size: 13px; color: #666; line-height: 1.5;">
+                                保持适当的湿度，避免水果失水或过湿导致腐烂。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 营养知识内容 -->
+        <div id="nutritionKnowledgeContent" class="content-section">
+            <div style="padding: 20px; height: 100%; overflow-y: auto;">
+                <div style="text-align: center; margin-bottom: 30px; position: relative;">
+                    <button class="back-to-home show" onclick="backToHome()">← 返回首页</button>
+                    <div style="font-size: 24px; font-weight: bold; color: #333; margin-bottom: 10px;">营养知识</div>
+                    <div style="font-size: 14px; color: #666;">科学营养，健康生活</div>
+                </div>
+
+                <!-- 主要营养素 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">🧬</div>
+                        主要营养素
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🥩</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">蛋白质</div>
+                            <div style="font-size: 12px; color: #666;">构成身体组织的基本物质</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🍞</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">碳水化合物</div>
+                            <div style="font-size: 12px; color: #666;">提供身体所需的主要能量</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🥑</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">脂肪</div>
+                            <div style="font-size: 12px; color: #666;">储存能量，保护器官</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🥬</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">维生素</div>
+                            <div style="font-size: 12px; color: #666;">调节生理功能，维持健康</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 膳食宝塔 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">🏗️</div>
+                        膳食宝塔
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                        <div style="display: flex; align-items: center; gap: 10px; padding: 8px 15px; border-radius: 20px; font-size: 12px; font-weight: 500; background: #ffebee; color: #c62828;">
+                            <span>🍯</span> 油盐糖 - 最少
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px; padding: 8px 15px; border-radius: 20px; font-size: 12px; font-weight: 500; background: #fff3e0; color: #ef6c00;">
+                            <span>🥛</span> 奶类豆类 - 适量
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px; padding: 8px 15px; border-radius: 20px; font-size: 12px; font-weight: 500; background: #f3e5f5; color: #7b1fa2;">
+                            <span>🥩</span> 鱼禽蛋肉 - 适量
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px; padding: 8px 15px; border-radius: 20px; font-size: 12px; font-weight: 500; background: #e8f5e8; color: #2e7d32;">
+                            <span>🥬</span> 蔬菜水果 - 较多
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px; padding: 8px 15px; border-radius: 20px; font-size: 12px; font-weight: 500; background: #e3f2fd; color: #1565c0;">
+                            <span>🌾</span> 谷薯类 - 最多
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 有机烹饪内容 -->
+        <div id="organicCookingContent" class="content-section">
+            <div style="padding: 20px; height: 100%; overflow-y: auto;">
+                <div style="text-align: center; margin-bottom: 30px; position: relative;">
+                    <button class="back-to-home show" onclick="backToHome()">← 返回首页</button>
+                    <div style="font-size: 24px; font-weight: bold; color: #333; margin-bottom: 10px;">有机烹饪</div>
+                    <div style="font-size: 14px; color: #666;">健康烹饪，美味生活</div>
+                </div>
+
+                <!-- 推荐菜谱 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">🍽️</div>
+                        推荐菜谱
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🥗</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">有机蔬菜沙拉</div>
+                            <div style="font-size: 12px; color: #666;">新鲜蔬菜配橄榄油</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🍲</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">有机蔬菜汤</div>
+                            <div style="font-size: 12px; color: #666;">营养丰富的蔬菜汤</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🥕</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">清炒有机胡萝卜</div>
+                            <div style="font-size: 12px; color: #666;">保留胡萝卜素</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🍅</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">有机番茄炒蛋</div>
+                            <div style="font-size: 12px; color: #666;">经典家常菜</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 烹饪原则 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">📋</div>
+                        烹饪原则
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a; flex-shrink: 0;">🌿</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">保持原味</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">尽量保持食材的天然味道，少用调料</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a; flex-shrink: 0;">⏰</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">控制火候</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">掌握合适的火候，避免过度烹饪</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 储存方法内容 -->
+        <div id="storageMethodsContent" class="content-section">
+            <div style="padding: 20px; height: 100%; overflow-y: auto;">
+                <div style="text-align: center; margin-bottom: 30px; position: relative;">
+                    <button class="back-to-home show" onclick="backToHome()">← 返回首页</button>
+                    <div style="font-size: 24px; font-weight: bold; color: #333; margin-bottom: 10px;">储存方法</div>
+                    <div style="font-size: 14px; color: #666;">科学储存，保持新鲜</div>
+                </div>
+
+                <!-- 储存方式 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">📦</div>
+                        储存方式
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">❄️</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">冷藏储存</div>
+                            <div style="font-size: 12px; color: #666;">0-4℃低温保存</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🧊</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">冷冻储存</div>
+                            <div style="font-size: 12px; color: #666;">-18℃以下保存</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🌡️</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">常温储存</div>
+                            <div style="font-size: 12px; color: #666;">15-25℃阴凉处</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🌬️</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">通风储存</div>
+                            <div style="font-size: 12px; color: #666;">保持空气流通</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 储存原则 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">📋</div>
+                        储存原则
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a; flex-shrink: 0;">🧼</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">清洁干燥</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">储存前确保食材清洁干燥，避免水分导致腐烂</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a; flex-shrink: 0;">📦</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">适当包装</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">使用透气的包装材料，避免密封过严</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 健康生活内容 -->
+        <div id="healthyLifestyleContent" class="content-section">
+            <div style="padding: 20px; height: 100%; overflow-y: auto;">
+                <div style="text-align: center; margin-bottom: 30px; position: relative;">
+                    <button class="back-to-home show" onclick="backToHome()">← 返回首页</button>
+                    <div style="font-size: 24px; font-weight: bold; color: #333; margin-bottom: 10px;">健康生活</div>
+                    <div style="font-size: 14px; color: #666;">科学养生，品质生活</div>
+                </div>
+
+                <!-- 健康要素 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">🏥</div>
+                        健康要素
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🥗</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">均衡饮食</div>
+                            <div style="font-size: 12px; color: #666;">营养搭配，有机优先</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🏃</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">规律运动</div>
+                            <div style="font-size: 12px; color: #666;">适量运动，强身健体</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">😴</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">充足睡眠</div>
+                            <div style="font-size: 12px; color: #666;">7-8小时优质睡眠</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">😊</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">良好心态</div>
+                            <div style="font-size: 12px; color: #666;">积极乐观，心理健康</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 饮食建议 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">🍽️</div>
+                        饮食建议
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a; flex-shrink: 0;">🌿</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">选择有机食品</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">优先选择有机蔬菜、水果和谷物，减少农药残留</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a; flex-shrink: 0;">🥗</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">多样化饮食</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">每天摄入不同颜色的蔬菜水果，确保营养全面</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 有机认证标准内容 -->
+        <div id="organicCertificationContent" class="content-section">
+            <div style="padding: 20px; height: 100%; overflow-y: auto;">
+                <div style="text-align: center; margin-bottom: 30px; position: relative;">
+                    <button class="back-to-home show" onclick="backToHome()">← 返回首页</button>
+                    <div style="font-size: 24px; font-weight: bold; color: #333; margin-bottom: 10px;">有机认证标准</div>
+                    <div style="font-size: 14px; color: #666;">权威认证，品质保证</div>
+                </div>
+
+                <!-- 认证标准 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">📊</div>
+                        认证标准
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🌱</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">土壤标准</div>
+                            <div style="font-size: 12px; color: #666;">无化学污染，有机质含量≥3%</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">💧</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">水质标准</div>
+                            <div style="font-size: 12px; color: #666;">符合国家饮用水标准</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🌿</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">种植标准</div>
+                            <div style="font-size: 12px; color: #666;">禁止使用化学农药和化肥</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">📦</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">加工标准</div>
+                            <div style="font-size: 12px; color: #666;">无添加剂，保持天然特性</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 认证流程 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">🔄</div>
+                        认证流程
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 24px; height: 24px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; color: white; flex-shrink: 0;">1</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">申请提交</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">提交认证申请表和相关材料</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 24px; height: 24px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; color: white; flex-shrink: 0;">2</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">材料审核</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">认证机构审核申请材料</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 24px; height: 24px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; color: white; flex-shrink: 0;">3</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">现场检查</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">专家实地检查生产基地</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 24px; height: 24px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; color: white; flex-shrink: 0;">4</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">样品检测</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">对产品进行实验室检测</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 24px; height: 24px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; color: white; flex-shrink: 0;">5</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">认证决定</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">综合评估后做出认证决定</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 24px; height: 24px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; color: white; flex-shrink: 0;">6</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">证书颁发</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">颁发有机产品认证证书</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 基本要求 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">✅</div>
+                        基本要求
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a; flex-shrink: 0;">🌍</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">环境要求</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">生产基地远离污染源，生态环境良好，土壤、水质、大气符合有机生产要求</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a; flex-shrink: 0;">⏰</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">转换期要求</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">新开垦或长期撂荒的土地，需经过至少12个月的转换期</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a; flex-shrink: 0;">🌱</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">种子要求</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">优先使用有机种子，禁止使用转基因种子和经化学处理的种子</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a; flex-shrink: 0;">🐛</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">病虫害防治</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">采用生物防治、物理防治等非化学方法，禁止使用化学农药</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 农业补贴政策内容 -->
+        <div id="agriculturalSubsidiesContent" class="content-section">
+            <div style="padding: 20px; height: 100%; overflow-y: auto;">
+                <div style="text-align: center; margin-bottom: 30px; position: relative;">
+                    <button class="back-to-home show" onclick="backToHome()">← 返回首页</button>
+                    <div style="font-size: 24px; font-weight: bold; color: #333; margin-bottom: 10px;">农业补贴政策</div>
+                    <div style="font-size: 14px; color: #666;">政策支持，助力发展</div>
+                </div>
+
+                <!-- 补贴类型 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">💵</div>
+                        补贴类型
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🌱</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">有机种植补贴</div>
+                            <div style="font-size: 12px; color: #66bb6a; font-weight: 600;">3000元/亩</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🌿</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">绿色认证补贴</div>
+                            <div style="font-size: 12px; color: #66bb6a; font-weight: 600;">5000元/项</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🏭</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">加工设备补贴</div>
+                            <div style="font-size: 12px; color: #66bb6a; font-weight: 600;">30%补贴</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🚚</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">物流运输补贴</div>
+                            <div style="font-size: 12px; color: #66bb6a; font-weight: 600;">0.5元/公里</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 政策内容 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">📜</div>
+                        政策内容
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a; flex-shrink: 0;">🌱</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">有机农业扶持政策</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">对从事有机农业生产的农户和企业给予资金补贴，支持有机认证、技术培训、设备采购等</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a; flex-shrink: 0;">🏛️</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">税收优惠政策</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">有机农产品销售享受增值税减免政策，企业所得税按15%征收</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a; flex-shrink: 0;">🏦</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">金融支持政策</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">提供低息贷款，贷款贴息，担保支持等金融服务</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a; flex-shrink: 0;">🎓</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">技术培训支持</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">免费提供有机农业技术培训，专家指导，技术推广等服务</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 申请条件 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">✅</div>
+                        申请条件
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div style="background: linear-gradient(135deg, #e8f5e8, #c8e6c9); border-radius: 12px; padding: 15px; margin-bottom: 15px; border: 1px solid #66bb6a;">
+                            <div style="font-size: 14px; font-weight: bold; color: #2e7d32; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+                                <span>👤</span>
+                                申请人条件
+                            </div>
+                            <div style="font-size: 13px; color: #666; line-height: 1.5;">
+                                具有合法经营资格的农业企业、合作社、家庭农场或农户，从事有机农业生产或相关服务。
+                            </div>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #e8f5e8, #c8e6c9); border-radius: 12px; padding: 15px; margin-bottom: 15px; border: 1px solid #66bb6a;">
+                            <div style="font-size: 14px; font-weight: bold; color: #2e7d32; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+                                <span>🌍</span>
+                                生产条件
+                            </div>
+                            <div style="font-size: 13px; color: #666; line-height: 1.5;">
+                                生产基地符合有机生产要求，已获得或正在申请有机认证，生产规模达到规定标准。
+                            </div>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #e8f5e8, #c8e6c9); border-radius: 12px; padding: 15px; margin-bottom: 15px; border: 1px solid #66bb6a;">
+                            <div style="font-size: 14px; font-weight: bold; color: #2e7d32; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+                                <span>📋</span>
+                                材料要求
+                            </div>
+                            <div style="font-size: 13px; color: #666; line-height: 1.5;">
+                                提供营业执照、有机认证证书、生产记录、财务报表等相关证明材料。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 食品安全法规内容 -->
+        <div id="foodSafetyRegulationsContent" class="content-section">
+            <div style="padding: 20px; height: 100%; overflow-y: auto;">
+                <div style="text-align: center; margin-bottom: 30px; position: relative;">
+                    <button class="back-to-home show" onclick="backToHome()">← 返回首页</button>
+                    <div style="font-size: 24px; font-weight: bold; color: #333; margin-bottom: 10px;">食品安全法规</div>
+                    <div style="font-size: 14px; color: #666;">法律保障，安全第一</div>
+                </div>
+
+                <!-- 法规体系 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">📚</div>
+                        法规体系
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">📜</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">食品安全法</div>
+                            <div style="font-size: 12px; color: #666;">基本法律，全面规范</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">📋</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">实施条例</div>
+                            <div style="font-size: 12px; color: #666;">具体细则，操作指南</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🏛️</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">部门规章</div>
+                            <div style="font-size: 12px; color: #666;">专业规定，行业标准</div>
+                        </div>
+                        <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🌍</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">国家标准</div>
+                            <div style="font-size: 12px; color: #666;">技术标准，质量要求</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 主要法规 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">📖</div>
+                        主要法规
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a; flex-shrink: 0;">📜</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">《食品安全法》</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">2015年修订，确立了食品安全工作的基本原则，明确了各方责任，建立了完整的监管体系</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a; flex-shrink: 0;">📋</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">《食品安全法实施条例》</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">2019年修订，细化了食品安全法的各项规定，明确了具体的操作程序和标准</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a; flex-shrink: 0;">🌱</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">《农产品质量安全法》</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">专门规范农产品质量安全的法律，对有机农产品生产、加工、销售等环节进行规范</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 40px; height: 40px; background: #e8f5e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #66bb6a; flex-shrink: 0;">🏭</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">《食品生产许可管理办法》</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">规范食品生产许可的申请、审查、发证、变更、延续、注销等程序和要求</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 安全标准 -->
+                <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 30px; height: 30px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">📊</div>
+                        安全标准
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 24px; height: 24px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; color: white; flex-shrink: 0;">1</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">农药残留标准</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">严格限制农药残留量，有机产品不得检出化学农药残留</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 24px; height: 24px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; color: white; flex-shrink: 0;">2</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">重金属限量标准</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">对铅、汞、镉、砷等重金属含量进行严格限制</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 24px; height: 24px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; color: white; flex-shrink: 0;">3</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">微生物限量标准</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">对大肠杆菌、沙门氏菌等致病菌进行严格控制</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 24px; height: 24px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; color: white; flex-shrink: 0;">4</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">添加剂使用标准</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">严格限制食品添加剂的使用种类和用量</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #f8f9fa; border-radius: 12px;">
+                            <div style="width: 24px; height: 24px; background: linear-gradient(135deg, #a5d6a7, #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; color: white; flex-shrink: 0;">5</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 3px;">包装材料标准</div>
+                                <div style="font-size: 12px; color: #666; line-height: 1.4;">确保包装材料无毒无害，不影响食品安全</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentBanner = 0;
+        const banners = document.querySelectorAll('.banner-slide');
+        const dots = document.querySelectorAll('.banner-dot');
+
+        // 轮播图切换
+        function switchBanner(index) {
+            banners[currentBanner].classList.remove('active');
+            dots[currentBanner].classList.remove('active');
+            
+            currentBanner = index;
+            
+            banners[currentBanner].classList.add('active');
+            dots[currentBanner].classList.add('active');
+        }
+
+        // 自动轮播
+        function autoPlay() {
+            const nextBanner = (currentBanner + 1) % banners.length;
+            switchBanner(nextBanner);
+        }
+
+        // 页面跳转
+        function goToPage(page) {
+            alert(`跳转到：${page}`);
+        }
+
+        // 跳转到专家团队页面
+        function goToExpertTeam() {
+            showContent('expertTeamContent');
+        }
+
+        // 跳转到百科页面
+        function goToEncyclopedia() {
+            showContent('encyclopediaContent');
+        }
+
+        // 跳转到有机蔬菜页面
+        function goToOrganicVegetables() {
+            showContent('organicVegetablesContent');
+        }
+
+        // 跳转到有机水果页面
+        function goToOrganicFruits() {
+            showContent('organicFruitsContent');
+        }
+
+        // 跳转到营养知识页面
+        function goToNutritionKnowledge() {
+            showContent('nutritionKnowledgeContent');
+        }
+
+        // 跳转到有机烹饪页面
+        function goToOrganicCooking() {
+            showContent('organicCookingContent');
+        }
+
+        // 跳转到储存方法页面
+        function goToStorageMethods() {
+            showContent('storageMethodsContent');
+        }
+
+        // 跳转到健康生活页面
+        function goToHealthyLifestyle() {
+            showContent('healthyLifestyleContent');
+        }
+
+        // 跳转到政策页面
+        function goToPolicy() {
+            showContent('policyContent');
+        }
+
+        // 跳转到精选推荐页面
+        function goToRecommendations() {
+            showContent('recommendationsContent');
+        }
+
+        // 跳转到有机农场直供页面
+        function goToOrganicFarm() {
+            showContent('organicFarmContent');
+        }
+
+        // 跳转到当季热销页面
+        function goToSeasonalProducts() {
+            showContent('seasonalProductsContent');
+        }
+
+        // 跳转到专家简介页面
+        function goToExpertProfile() {
+            showContent('expertProfileContent');
+        }
+
+        // 跳转到有机认证标准页面
+        function goToOrganicCertification() {
+            showContent('organicCertificationContent');
+        }
+
+        // 跳转到农业补贴政策页面
+        function goToAgriculturalSubsidies() {
+            showContent('agriculturalSubsidiesContent');
+        }
+
+        // 跳转到食品安全法规页面
+        function goToFoodSafetyRegulations() {
+            showContent('foodSafetyRegulationsContent');
+        }
+
+        // 显示指定内容
+        function showContent(contentId) {
+            // 隐藏所有内容区域
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // 显示指定内容
+            document.getElementById(contentId).classList.add('active');
+            
+            // 显示返回按钮
+            document.querySelector('.back-to-home').classList.add('show');
+        }
+
+        // 返回首页
+        function backToHome() {
+            // 隐藏所有内容区域
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // 显示首页内容
+            document.getElementById('homeContent').classList.add('active');
+            
+            // 隐藏返回按钮
+            document.querySelector('.back-to-home').classList.remove('show');
+        }
+
+        // 联系专家
+        function contactExpert(type) {
+            if (type === 'phone') {
+                alert('正在为您接通专家电话...');
+            } else if (type === 'message') {
+                alert('正在为您打开在线咨询...');
+            }
+        }
+
+        // 底部导航切换
+        function switchNav(nav) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            alert(`切换到：${nav}`);
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 启动自动轮播
+            setInterval(autoPlay, 3000);
+        });
+    </script>
+</body>
+</html>

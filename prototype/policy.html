@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>政策指南</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+        }
+        .phone-frame {
+            width: 393px;
+            height: 852px;
+            background: #000;
+            border-radius: 40px;
+            padding: 8px;
+            margin: 20px auto;
+            box-shadow: 0 0 30px rgba(0,0,0,0.3);
+        }
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+        }
+        .status-bar {
+            height: 44px;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .header {
+            background: linear-gradient(135deg, #81c784 0%, #66bb6a 100%);
+            padding: 20px;
+            color: white;
+            text-align: center;
+        }
+        .header-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .header-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .content {
+            height: calc(100% - 200px);
+            overflow-y: auto;
+            padding: 20px;
+        }
+        .policy-category {
+            margin-bottom: 25px;
+        }
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .category-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: white;
+        }
+        .category-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        .policy-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .policy-item {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        .policy-item:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .policy-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .policy-icon {
+            width: 36px;
+            height: 36px;
+            background: #f1f8e9;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .policy-info {
+            flex: 1;
+        }
+        .policy-title {
+            font-size: 15px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 3px;
+        }
+        .policy-meta {
+            font-size: 12px;
+            color: #999;
+        }
+        .policy-summary {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+        .policy-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .policy-tag {
+            background: #e8f5e8;
+            color: #66bb6a;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+        }
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .nav-item.active {
+            color: #66bb6a;
+        }
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        .nav-title {
+            font-size: 12px;
+        }
+        .search-bar {
+            background: #f8f9fa;
+            border-radius: 25px;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .search-input {
+            background: transparent;
+            border: none;
+            flex: 1;
+            font-size: 14px;
+            color: #333;
+        }
+        .search-input::placeholder {
+            color: #999;
+        }
+        .update-badge {
+            background: #ff6b6b;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="phone-screen">
+            <!-- 状态栏 -->
+            <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 📶 📶 🔋</span>
+            </div>
+            
+            <!-- 头部 -->
+            <div class="header">
+                <div class="header-title">政策指南</div>
+                <div class="header-subtitle">权威政策，及时解读</div>
+            </div>
+            
+            <!-- 内容区域 -->
+            <div class="content">
+                <!-- 搜索栏 -->
+                <div class="search-bar">
+                    <div>🔍</div>
+                    <input type="text" class="search-input" placeholder="搜索政策文件...">
+                </div>
+
+                <!-- 有机认证标准 -->
+                <div class="policy-category">
+                    <div class="category-header">
+                        <div class="category-icon">🌿</div>
+                        <div class="category-title">有机认证标准</div>
+                    </div>
+                    <div class="policy-list">
+                        <div class="policy-item" onclick="readPolicy('organic-standard')">
+                            <div class="policy-header">
+                                <div class="policy-icon">📋</div>
+                                <div class="policy-info">
+                                    <div class="policy-title">有机产品认证管理办法</div>
+                                    <div class="policy-meta">国家认监委 · 2023年修订</div>
+                                </div>
+                            </div>
+                            <div class="policy-summary">
+                                规定了有机产品认证的基本要求、认证程序、监督管理等内容，是从事有机产品认证的重要依据。
+                            </div>
+                            <div class="policy-tags">
+                                <span class="policy-tag">认证管理</span>
+                                <span class="policy-tag">标准规范</span>
+                            </div>
+                        </div>
+
+                        <div class="policy-item" onclick="readPolicy('organic-label')">
+                            <div class="policy-header">
+                                <div class="policy-icon">🏷️</div>
+                                <div class="policy-info">
+                                    <div class="policy-title">有机产品标识使用规范</div>
+                                    <div class="policy-meta">国家认监委 · 2023年发布</div>
+                                </div>
+                            </div>
+                            <div class="policy-summary">
+                                明确了有机产品标识的使用条件、样式要求、监督管理等规定，保障消费者权益。
+                            </div>
+                            <div class="policy-tags">
+                                <span class="policy-tag">标识规范</span>
+                                <span class="policy-tag">消费者保护</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 农业补贴政策 -->
+                <div class="policy-category">
+                    <div class="category-header">
+                        <div class="category-icon">💰</div>
+                        <div class="category-title">农业补贴政策</div>
+                    </div>
+                    <div class="policy-list">
+                        <div class="policy-item" onclick="readPolicy('organic-subsidy')">
+                            <div class="policy-header">
+                                <div class="policy-icon">🌱</div>
+                                <div class="policy-info">
+                                    <div class="policy-title">有机农业发展扶持政策</div>
+                                    <div class="policy-meta">农业农村部 · 2024年更新<span class="update-badge">新</span></div>
+                                </div>
+                            </div>
+                            <div class="policy-summary">
+                                支持有机农业发展的财政补贴、税收优惠、技术指导等政策措施，促进有机农业健康发展。
+                            </div>
+                            <div class="policy-tags">
+                                <span class="policy-tag">财政补贴</span>
+                                <span class="policy-tag">税收优惠</span>
+                                <span class="policy-tag">技术扶持</span>
+                            </div>
+                        </div>
+
+                        <div class="policy-item" onclick="readPolicy('green-agriculture')">
+                            <div class="policy-header">
+                                <div class="policy-icon">🌍</div>
+                                <div class="policy-info">
+                                    <div class="policy-title">绿色农业发展支持政策</div>
+                                    <div class="policy-meta">农业农村部 · 2023年发布</div>
+                                </div>
+                            </div>
+                            <div class="policy-summary">
+                                推动绿色农业发展，包括生态补偿、绿色金融、技术推广等方面的支持政策。
+                            </div>
+                            <div class="policy-tags">
+                                <span class="policy-tag">生态补偿</span>
+                                <span class="policy-tag">绿色金融</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 食品安全法规 -->
+                <div class="policy-category">
+                    <div class="category-header">
+                        <div class="category-icon">🛡️</div>
+                        <div class="category-title">食品安全法规</div>
+                    </div>
+                    <div class="policy-list">
+                        <div class="policy-item" onclick="readPolicy('food-safety-law')">
+                            <div class="policy-header">
+                                <div class="policy-icon">⚖️</div>
+                                <div class="policy-info">
+                                    <div class="policy-title">食品安全法实施条例</div>
+                                    <div class="policy-meta">国务院 · 2023年修订</div>
+                                </div>
+                            </div>
+                            <div class="policy-summary">
+                                食品安全法的具体实施规定，明确了食品生产经营者的责任和义务，保障食品安全。
+                            </div>
+                            <div class="policy-tags">
+                                <span class="policy-tag">法律条文</span>
+                                <span class="policy-tag">责任义务</span>
+                            </div>
+                        </div>
+
+                        <div class="policy-item" onclick="readPolicy('pesticide-residue')">
+                            <div class="policy-header">
+                                <div class="policy-icon">🧪</div>
+                                <div class="policy-info">
+                                    <div class="policy-title">农药残留限量标准</div>
+                                    <div class="policy-meta">农业农村部 · 2024年更新<span class="update-badge">新</span></div>
+                                </div>
+                            </div>
+                            <div class="policy-summary">
+                                规定了食品中农药残留的最大限量标准，确保农产品质量安全，保护消费者健康。
+                            </div>
+                            <div class="policy-tags">
+                                <span class="policy-tag">残留标准</span>
+                                <span class="policy-tag">质量安全</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部导航 -->
+            <div class="bottom-nav">
+                <div class="nav-item" onclick="switchNav('home')">
+                    <div class="nav-icon">🏠</div>
+                    <div class="nav-title">主页</div>
+                </div>
+                <div class="nav-item" onclick="switchNav('shop')">
+                    <div class="nav-icon">🛒</div>
+                    <div class="nav-title">商城</div>
+                </div>
+                <div class="nav-item" onclick="switchNav('messages')">
+                    <div class="nav-icon">💬</div>
+                    <div class="nav-title">消息</div>
+                </div>
+                <div class="nav-item" onclick="switchNav('profile')">
+                    <div class="nav-icon">👤</div>
+                    <div class="nav-title">我的</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 阅读政策
+        function readPolicy(policyId) {
+            alert(`正在打开政策文件：${policyId}`);
+        }
+
+        // 底部导航切换
+        function switchNav(nav) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            alert(`切换到：${nav}`);
+        }
+    </script>
+</body>
+</html>

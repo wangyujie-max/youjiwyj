@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>有机生活小程序首页</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+        }
+        .phone-frame {
+            width: 393px;
+            height: 852px;
+            background: #000;
+            border-radius: 40px;
+            padding: 8px;
+            margin: 20px auto;
+            box-shadow: 0 0 30px rgba(0,0,0,0.3);
+        }
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+        }
+        .status-bar {
+            height: 44px;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: white;
+        }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .header-title {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+        .header-icon {
+            font-size: 20px;
+            cursor: pointer;
+        }
+        .search-bar {
+            background: rgba(255,255,255,0.2);
+            border-radius: 25px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .search-input {
+            background: transparent;
+            border: none;
+            color: white;
+            flex: 1;
+            font-size: 14px;
+        }
+        .search-input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+        .content {
+            height: calc(100% - 200px);
+            overflow-y: auto;
+            padding: 0;
+        }
+        .banner-container {
+            position: relative;
+            margin: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .banner-slide {
+            display: none;
+            position: relative;
+        }
+        .banner-slide.active {
+            display: block;
+        }
+        .banner-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            font-weight: bold;
+        }
+        .banner-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+        .banner-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+        }
+        .banner-dot.active {
+            background: white;
+        }
+        .section {
+            margin: 20px;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        .section-more {
+            font-size: 14px;
+            color: #667eea;
+            cursor: pointer;
+        }
+        .points-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .points-item {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 12px;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .points-item:hover {
+            transform: translateY(-2px);
+        }
+        .points-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .points-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .points-desc {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        .encyclopedia-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        .encyclopedia-item {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .encyclopedia-item:hover {
+            transform: translateY(-2px);
+        }
+        .encyclopedia-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 10px;
+            color: white;
+        }
+        .encyclopedia-title {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+        .policy-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .policy-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: #f8f9ff;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .policy-item:hover {
+            background: #f0f4ff;
+        }
+        .policy-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            flex-shrink: 0;
+        }
+        .policy-content {
+            flex: 1;
+        }
+        .policy-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .policy-desc {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+        }
+        .policy-arrow {
+            font-size: 16px;
+            color: #999;
+        }
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 20px;
+        }
+        .quick-action {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .quick-action:hover {
+            transform: translateY(-2px);
+        }
+        .quick-action-icon {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin: 0 auto 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .quick-action-title {
+            font-size: 12px;
+            color: #333;
+        }
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+        }
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .nav-item.active {
+            color: #667eea;
+        }
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        .nav-title {
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="phone-screen">
+            <!-- 状态栏 -->
+            <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 📶 📶 🔋</span>
+            </div>
+            
+            <!-- 头部 -->
+            <div class="header">
+                <div class="header-top">
+                    <div class="header-title">有机生活</div>
+                    <div class="header-actions">
+                        <div class="header-icon">🔔</div>
+                        <div class="header-icon">👤</div>
+                    </div>
+                </div>
+                <div class="search-bar">
+                    <div>🔍</div>
+                    <input type="text" class="search-input" placeholder="搜索有机产品、百科知识...">
+                </div>
+            </div>
+            
+            <!-- 内容区域 -->
+            <div class="content">
+                <!-- 轮播图 -->
+                <div class="banner-container">
+                    <div class="banner-slide active">
+                        <div class="banner-image">
+                            🌱 有机蔬菜节
+                        </div>
+                    </div>
+                    <div class="banner-slide">
+                        <div class="banner-image" style="background: linear-gradient(45deg, #4ecdc4, #44a08d);">
+                            🥕 新鲜直达
+                        </div>
+                    </div>
+                    <div class="banner-slide">
+                        <div class="banner-image" style="background: linear-gradient(45deg, #feca57, #ff9ff3);">
+                            🎁 积分兑换
+                        </div>
+                    </div>
+                    <div class="banner-dots">
+                        <div class="banner-dot active" onclick="switchBanner(0)"></div>
+                        <div class="banner-dot" onclick="switchBanner(1)"></div>
+                        <div class="banner-dot" onclick="switchBanner(2)"></div>
+                    </div>
+                </div>
+
+                <!-- 快捷操作 -->
+                <div class="quick-actions">
+                    <div class="quick-action" onclick="goToPage('shop')">
+                        <div class="quick-action-icon">🛒</div>
+                        <div class="quick-action-title">商城</div>
+                    </div>
+                    <div class="quick-action" onclick="goToPage('points')">
+                        <div class="quick-action-icon">⭐</div>
+                        <div class="quick-action-title">积分</div>
+                    </div>
+                    <div class="quick-action" onclick="goToPage('encyclopedia')">
+                        <div class="quick-action-icon">📚</div>
+                        <div class="quick-action-title">百科</div>
+                    </div>
+                    <div class="quick-action" onclick="goToPage('policy')">
+                        <div class="quick-action-icon">📋</div>
+                        <div class="quick-action-title">政策</div>
+                    </div>
+                </div>
+
+                <!-- 积分商城 -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">积分商城</div>
+                        <div class="section-more" onclick="goToPage('points-mall')">更多 ></div>
+                    </div>
+                    <div class="points-grid">
+                        <div class="points-item" onclick="goToPage('points-shop')">
+                            <div class="points-icon">🎁</div>
+                            <div class="points-title">积分兑换</div>
+                            <div class="points-desc">用积分换好礼</div>
+                        </div>
+                        <div class="points-item" onclick="goToPage('points-task')">
+                            <div class="points-icon">📝</div>
+                            <div class="points-title">积分任务</div>
+                            <div class="points-desc">完成任务赚积分</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 有机百科 -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">有机百科</div>
+                        <div class="section-more" onclick="goToPage('encyclopedia')">更多 ></div>
+                    </div>
+                    <div class="encyclopedia-grid">
+                        <div class="encyclopedia-item" onclick="goToPage('encyclopedia-vegetables')">
+                            <div class="encyclopedia-icon">🥬</div>
+                            <div class="encyclopedia-title">有机蔬菜</div>
+                        </div>
+                        <div class="encyclopedia-item" onclick="goToPage('encyclopedia-fruits')">
+                            <div class="encyclopedia-icon">🍎</div>
+                            <div class="encyclopedia-title">有机水果</div>
+                        </div>
+                        <div class="encyclopedia-item" onclick="goToPage('encyclopedia-nutrition')">
+                            <div class="encyclopedia-icon">💊</div>
+                            <div class="encyclopedia-title">营养知识</div>
+                        </div>
+                        <div class="encyclopedia-item" onclick="goToPage('encyclopedia-cooking')">
+                            <div class="encyclopedia-icon">👨‍🍳</div>
+                            <div class="encyclopedia-title">有机烹饪</div>
+                        </div>
+                        <div class="encyclopedia-item" onclick="goToPage('encyclopedia-storage')">
+                            <div class="encyclopedia-icon">❄️</div>
+                            <div class="encyclopedia-title">储存方法</div>
+                        </div>
+                        <div class="encyclopedia-item" onclick="goToPage('encyclopedia-health')">
+                            <div class="encyclopedia-icon">💚</div>
+                            <div class="encyclopedia-title">健康生活</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 政策指南 -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">政策指南</div>
+                        <div class="section-more" onclick="goToPage('policy')">更多 ></div>
+                    </div>
+                    <div class="policy-list">
+                        <div class="policy-item" onclick="goToPage('policy-organic')">
+                            <div class="policy-icon">🌿</div>
+                            <div class="policy-content">
+                                <div class="policy-title">有机认证标准</div>
+                                <div class="policy-desc">了解有机产品的认证流程和标准要求</div>
+                            </div>
+                            <div class="policy-arrow">></div>
+                        </div>
+                        <div class="policy-item" onclick="goToPage('policy-subsidy')">
+                            <div class="policy-icon">💰</div>
+                            <div class="policy-content">
+                                <div class="policy-title">农业补贴政策</div>
+                                <div class="policy-desc">查看最新的农业补贴和扶持政策</div>
+                            </div>
+                            <div class="policy-arrow">></div>
+                        </div>
+                        <div class="policy-item" onclick="goToPage('policy-safety')">
+                            <div class="policy-icon">🛡️</div>
+                            <div class="policy-content">
+                                <div class="policy-title">食品安全法规</div>
+                                <div class="policy-desc">了解食品安全相关的法律法规</div>
+                            </div>
+                            <div class="policy-arrow">></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部导航 -->
+            <div class="bottom-nav">
+                <div class="nav-item active">
+                    <div class="nav-icon">🏠</div>
+                    <div class="nav-title">首页</div>
+                </div>
+                <div class="nav-item" onclick="switchNav('shop')">
+                    <div class="nav-icon">🛒</div>
+                    <div class="nav-title">商城</div>
+                </div>
+                <div class="nav-item" onclick="switchNav('messages')">
+                    <div class="nav-icon">💬</div>
+                    <div class="nav-title">消息</div>
+                </div>
+                <div class="nav-item" onclick="switchNav('profile')">
+                    <div class="nav-icon">👤</div>
+                    <div class="nav-title">我的</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentBanner = 0;
+        const banners = document.querySelectorAll('.banner-slide');
+        const dots = document.querySelectorAll('.banner-dot');
+
+        // 轮播图切换
+        function switchBanner(index) {
+            banners[currentBanner].classList.remove('active');
+            dots[currentBanner].classList.remove('active');
+            
+            currentBanner = index;
+            
+            banners[currentBanner].classList.add('active');
+            dots[currentBanner].classList.add('active');
+        }
+
+        // 自动轮播
+        function autoPlay() {
+            const nextBanner = (currentBanner + 1) % banners.length;
+            switchBanner(nextBanner);
+        }
+
+        // 页面跳转
+        function goToPage(page) {
+            alert(`跳转到：${page}`);
+        }
+
+        // 底部导航切换
+        function switchNav(nav) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            alert(`切换到：${nav}`);
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 启动自动轮播
+            setInterval(autoPlay, 3000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>有机生态产品小程序商城 - 原型展示</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tdesign-miniprogram@latest/dist/tdesign.min.css">
+    <style>
+        .page-container {
+            width: 100%;
+            height: 600px;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+        
+        .phone-frame {
+            width: 393px;
+            height: 852px;
+            background: #000;
+            border-radius: 40px;
+            padding: 8px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.3);
+            position: relative;
+            margin: 0 auto;
+        }
+        
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .iframe-container {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 32px;
+        }
+        
+        .page-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            padding: 20px;
+            background: #f5f5f5;
+            min-height: 100vh;
+        }
+        
+        .page-title {
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .phone-title {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .phone-wrapper {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto py-8">
+        <h1 class="text-3xl font-bold text-center mb-8 text-green-600">有机生态产品小程序商城 - 原型展示</h1>
+        <p class="text-center text-gray-600 mb-12">基于TDesign设计风格的原型展示</p>
+        
+        <div class="page-grid">
+            <!-- 首页 -->
+            <div class="phone-wrapper">
+                <div class="phone-title">首页</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="home.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 蔬菜类 -->
+            <div class="phone-wrapper">
+                <div class="phone-title">蔬菜类</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="vegetables.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 水果类 -->
+            <div class="phone-wrapper">
+                <div class="phone-title">水果类</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="fruits.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 粮食类 -->
+            <div class="phone-wrapper">
+                <div class="phone-title">粮食类</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="grains.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 肉类 -->
+            <div class="phone-wrapper">
+                <div class="phone-title">肉类</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="meat.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 乳制品 -->
+            <div class="phone-wrapper">
+                <div class="phone-title">乳制品</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="dairy.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 二次加工农产品 -->
+            <div class="phone-wrapper">
+                <div class="phone-title">二次加工农产品</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="processed.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 商品分类页 -->
+            <div class="phone-wrapper">
+                <div class="phone-title">商品分类</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="category.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 购物车页 -->
+            <div class="page-wrapper">
+                <div class="page-title">购物车</div>
+                <div class="page-container">
+                    <iframe src="cart.html" class="iframe-container"></iframe>
+                </div>
+            </div>
+            
+            <!-- 订单确认页 -->
+            <div class="page-wrapper">
+                <div class="page-title">订单确认</div>
+                <div class="page-container">
+                    <iframe src="order-confirm.html" class="iframe-container"></iframe>
+                </div>
+            </div>
+            
+            <!-- 订单列表页 -->
+            <div class="page-wrapper">
+                <div class="page-title">订单列表</div>
+                <div class="page-container">
+                    <iframe src="order-list.html" class="iframe-container"></iframe>
+                </div>
+            </div>
+            
+            <!-- 订单详情页 -->
+            <div class="page-wrapper">
+                <div class="page-title">订单详情</div>
+                <div class="page-container">
+                    <iframe src="order-detail.html" class="iframe-container"></iframe>
+                </div>
+            </div>
+            
+            <!-- 积分商城页 -->
+            <div class="page-wrapper">
+                <div class="page-title">积分商城</div>
+                <div class="page-container">
+                    <iframe src="points-mall.html" class="iframe-container"></iframe>
+                </div>
+            </div>
+            
+            <!-- 认证查询页 -->
+            <div class="page-wrapper">
+                <div class="page-title">认证查询</div>
+                <div class="page-container">
+                    <iframe src="certification.html" class="iframe-container"></iframe>
+                </div>
+            </div>
+            
+            <!-- 专家团队页 -->
+            <div class="phone-wrapper">
+                <div class="phone-title">专家团队</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="expert-team.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 百科页 -->
+            <div class="phone-wrapper">
+                <div class="phone-title">百科</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="encyclopedia.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 有机蔬菜页 -->
+            <div id="organic-vegetables" class="phone-wrapper">
+                <div class="phone-title">有机蔬菜</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="organic-vegetables.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 有机水果页 -->
+            <div id="organic-fruits" class="phone-wrapper">
+                <div class="phone-title">有机水果</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="organic-fruits.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 营养知识页 -->
+            <div id="nutrition-knowledge" class="phone-wrapper">
+                <div class="phone-title">营养知识</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="nutrition-knowledge.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 有机烹饪页 -->
+            <div id="organic-cooking" class="phone-wrapper">
+                <div class="phone-title">有机烹饪</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="organic-cooking.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 储存方法页 -->
+            <div id="storage-methods" class="phone-wrapper">
+                <div class="phone-title">储存方法</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="storage-methods.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 健康生活页 -->
+            <div id="healthy-lifestyle" class="phone-wrapper">
+                <div class="phone-title">健康生活</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="healthy-lifestyle.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 政策页 -->
+            <div class="phone-wrapper">
+                <div class="phone-title">政策</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="policy.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 有机认证标准页 -->
+            <div id="organic-certification" class="phone-wrapper">
+                <div class="phone-title">有机认证标准</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="organic-certification.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 农业补贴政策页 -->
+            <div id="agricultural-subsidies" class="phone-wrapper">
+                <div class="phone-title">农业补贴政策</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="agricultural-subsidies.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 食品安全法规页 -->
+            <div id="food-safety-regulations" class="phone-wrapper">
+                <div class="phone-title">食品安全法规</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="food-safety-regulations.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 精选推荐页 -->
+            <div id="recommendations" class="phone-wrapper">
+                <div class="phone-title">精选推荐</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="recommendations.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 有机农场直供页 -->
+            <div id="organic-farm" class="phone-wrapper">
+                <div class="phone-title">有机农场直供</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="organic-farm.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 当季热销页 -->
+            <div id="seasonal-products" class="phone-wrapper">
+                <div class="phone-title">当季热销</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="seasonal-products.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 专家简介页 -->
+            <div id="expert-profile" class="phone-wrapper">
+                <div class="phone-title">专家简介</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="expert-profile.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 消息页 -->
+            <div class="phone-wrapper">
+                <div class="phone-title">消息</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <iframe src="messages.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

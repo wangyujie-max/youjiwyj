@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专家团队</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+        }
+        .phone-frame {
+            width: 393px;
+            height: 852px;
+            background: #000;
+            border-radius: 40px;
+            padding: 8px;
+            margin: 20px auto;
+            box-shadow: 0 0 30px rgba(0,0,0,0.3);
+        }
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+        }
+        .status-bar {
+            height: 44px;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .header {
+            background: linear-gradient(135deg, #81c784 0%, #66bb6a 100%);
+            padding: 20px;
+            color: white;
+            text-align: center;
+        }
+        .header-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .header-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .content {
+            height: calc(100% - 200px);
+            overflow-y: auto;
+            padding: 20px;
+        }
+        .expert-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .expert-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        }
+        .expert-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .expert-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            flex-shrink: 0;
+        }
+        .expert-info {
+            flex: 1;
+        }
+        .expert-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .expert-title {
+            font-size: 14px;
+            color: #66bb6a;
+            font-weight: 500;
+        }
+        .expert-specialty {
+            font-size: 12px;
+            color: #666;
+            margin-top: 3px;
+        }
+        .expert-bio {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .expert-achievements {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .achievement-tag {
+            background: #f1f8e9;
+            color: #66bb6a;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .contact-btn {
+            background: #66bb6a;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 20px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s ease;
+        }
+        .contact-btn:hover {
+            background: #5a9f5d;
+        }
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+        }
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .nav-item.active {
+            color: #66bb6a;
+        }
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        .nav-title {
+            font-size: 12px;
+        }
+        .search-bar {
+            background: #f8f9fa;
+            border-radius: 25px;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .search-input {
+            background: transparent;
+            border: none;
+            flex: 1;
+            font-size: 14px;
+            color: #333;
+        }
+        .search-input::placeholder {
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="phone-screen">
+            <!-- 状态栏 -->
+            <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 📶 📶 🔋</span>
+            </div>
+            
+            <!-- 头部 -->
+            <div class="header">
+                <div class="header-title">专家团队</div>
+                <div class="header-subtitle">专业指导，科学种植</div>
+            </div>
+            
+            <!-- 内容区域 -->
+            <div class="content">
+                <!-- 搜索栏 -->
+                <div class="search-bar">
+                    <div>🔍</div>
+                    <input type="text" class="search-input" placeholder="搜索专家姓名或专业领域...">
+                </div>
+
+                <!-- 专家卡片 -->
+                <div class="expert-card">
+                    <div class="expert-header">
+                        <div class="expert-avatar">👨‍🌾</div>
+                        <div class="expert-info">
+                            <div class="expert-name">张教授</div>
+                            <div class="expert-title">有机农业专家</div>
+                            <div class="expert-specialty">中国农业大学 · 15年经验</div>
+                        </div>
+                    </div>
+                    <div class="expert-bio">
+                        专注于有机蔬菜种植技术研究，在土壤改良、病虫害防治方面有丰富经验。曾主持多项国家级有机农业项目。
+                    </div>
+                    <div class="expert-achievements">
+                        <span class="achievement-tag">土壤改良</span>
+                        <span class="achievement-tag">有机认证</span>
+                        <span class="achievement-tag">病虫害防治</span>
+                    </div>
+                    <button class="contact-btn" onclick="contactExpert('zhang')">咨询专家</button>
+                </div>
+
+                <div class="expert-card">
+                    <div class="expert-header">
+                        <div class="expert-avatar">👩‍🔬</div>
+                        <div class="expert-info">
+                            <div class="expert-name">李博士</div>
+                            <div class="expert-title">植物营养专家</div>
+                            <div class="expert-specialty">中科院植物所 · 12年经验</div>
+                        </div>
+                    </div>
+                    <div class="expert-bio">
+                        研究植物营养与有机肥料应用，擅长作物营养诊断和有机肥配方设计，帮助农户提高作物品质和产量。
+                    </div>
+                    <div class="expert-achievements">
+                        <span class="achievement-tag">植物营养</span>
+                        <span class="achievement-tag">有机肥料</span>
+                        <span class="achievement-tag">营养诊断</span>
+                    </div>
+                    <button class="contact-btn" onclick="contactExpert('li')">咨询专家</button>
+                </div>
+
+                <div class="expert-card">
+                    <div class="expert-header">
+                        <div class="expert-avatar">👨‍💼</div>
+                        <div class="expert-info">
+                            <div class="expert-name">王老师</div>
+                            <div class="expert-title">有机认证专家</div>
+                            <div class="expert-specialty">有机认证机构 · 10年经验</div>
+                        </div>
+                    </div>
+                    <div class="expert-bio">
+                        专业从事有机产品认证工作，熟悉国内外有机标准，为农户提供认证指导和咨询服务。
+                    </div>
+                    <div class="expert-achievements">
+                        <span class="achievement-tag">有机认证</span>
+                        <span class="achievement-tag">标准解读</span>
+                        <span class="achievement-tag">认证指导</span>
+                    </div>
+                    <button class="contact-btn" onclick="contactExpert('wang')">咨询专家</button>
+                </div>
+
+                <div class="expert-card">
+                    <div class="expert-header">
+                        <div class="expert-avatar">👩‍🌾</div>
+                        <div class="expert-info">
+                            <div class="expert-name">陈农艺师</div>
+                            <div class="expert-title">生态种植专家</div>
+                            <div class="expert-specialty">省农科院 · 18年经验</div>
+                        </div>
+                    </div>
+                    <div class="expert-bio">
+                        长期从事生态农业研究，在轮作休耕、生物防治、生态循环农业方面有深入研究和实践经验。
+                    </div>
+                    <div class="expert-achievements">
+                        <span class="achievement-tag">生态种植</span>
+                        <span class="achievement-tag">生物防治</span>
+                        <span class="achievement-tag">循环农业</span>
+                    </div>
+                    <button class="contact-btn" onclick="contactExpert('chen')">咨询专家</button>
+                </div>
+            </div>
+
+            <!-- 底部导航 -->
+            <div class="bottom-nav">
+                <div class="nav-item" onclick="switchNav('home')">
+                    <div class="nav-icon">🏠</div>
+                    <div class="nav-title">主页</div>
+                </div>
+                <div class="nav-item" onclick="switchNav('shop')">
+                    <div class="nav-icon">🛒</div>
+                    <div class="nav-title">商城</div>
+                </div>
+                <div class="nav-item" onclick="switchNav('messages')">
+                    <div class="nav-icon">💬</div>
+                    <div class="nav-title">消息</div>
+                </div>
+                <div class="nav-item" onclick="switchNav('profile')">
+                    <div class="nav-icon">👤</div>
+                    <div class="nav-title">我的</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 咨询专家
+        function contactExpert(expertId) {
+            alert(`正在为您连接专家，请稍候...`);
+        }
+
+        // 底部导航切换
+        function switchNav(nav) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            alert(`切换到：${nav}`);
+        }
+    </script>
+</body>
+</html>

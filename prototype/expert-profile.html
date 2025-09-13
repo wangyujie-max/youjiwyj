@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专家简介</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        .phone-container {
+            width: 393px;
+            height: 852px;
+            margin: 20px auto;
+            background: #000;
+            border-radius: 40px;
+            padding: 8px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .phone-frame {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+        }
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #f5f5f5;
+            overflow-y: auto;
+            position: relative;
+        }
+        .header {
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        .header h1 {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .back-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 14px;
+            color: white;
+            cursor: pointer;
+        }
+        .content {
+            padding: 20px;
+        }
+        .expert-header {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        .expert-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+            margin: 0 auto 20px;
+            box-shadow: 0 6px 20px rgba(129, 199, 132, 0.3);
+        }
+        .expert-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .expert-title {
+            font-size: 16px;
+            color: #66bb6a;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+        .expert-org {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .expert-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        .expert-tag {
+            background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+            color: #2e7d32;
+            font-size: 12px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-icon {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: #e8f5e8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #66bb6a;
+        }
+        .info-content {
+            flex: 1;
+        }
+        .info-label {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 3px;
+        }
+        .info-value {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+        .achievement-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .achievement-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        .achievement-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+            flex-shrink: 0;
+        }
+        .achievement-content {
+            flex: 1;
+        }
+        .achievement-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 4px;
+        }
+        .achievement-desc {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+        }
+        .contact-section {
+            background: linear-gradient(135deg, #f8fff8, #f1f8e9);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid #e8f5e8;
+        }
+        .contact-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        .contact-btn {
+            flex: 1;
+            background: linear-gradient(135deg, #66bb6a, #4caf50);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .contact-btn:hover {
+            transform: translateY(-2px);
+        }
+        .contact-btn.secondary {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+        }
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            padding: 10px 0;
+        }
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            color: #999;
+            font-size: 12px;
+        }
+        .nav-item.active {
+            color: #66bb6a;
+        }
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <div class="phone-frame">
+            <div class="phone-screen">
+                <!-- 头部 -->
+                <div class="header">
+                    <button class="back-btn" onclick="goBack()">← 返回</button>
+                    <h1>专家简介</h1>
+                    <p>专业指导，科学种植</p>
+                </div>
+
+                <!-- 内容 -->
+                <div class="content">
+                    <!-- 专家基本信息 -->
+                    <div class="expert-header">
+                        <div class="expert-avatar">👨‍🌾</div>
+                        <div class="expert-name">张教授</div>
+                        <div class="expert-title">有机农业专家</div>
+                        <div class="expert-org">中国农业大学 · 15年经验</div>
+                        <div class="expert-tags">
+                            <span class="expert-tag">土壤改良</span>
+                            <span class="expert-tag">有机认证</span>
+                            <span class="expert-tag">病虫害防治</span>
+                        </div>
+                    </div>
+
+                    <!-- 基本信息 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">📋</div>
+                            基本信息
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🎓</div>
+                            <div class="info-content">
+                                <div class="info-label">学历</div>
+                                <div class="info-value">农学博士</div>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🏛️</div>
+                            <div class="info-content">
+                                <div class="info-label">工作单位</div>
+                                <div class="info-value">中国农业大学农学院</div>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">⏰</div>
+                            <div class="info-content">
+                                <div class="info-label">从业年限</div>
+                                <div class="info-value">15年</div>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div class="info-content">
+                                <div class="info-label">所在地区</div>
+                                <div class="info-value">北京市海淀区</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 专业领域 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">🔬</div>
+                            专业领域
+                        </div>
+                        <div style="font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 15px;">
+                            专注于有机蔬菜种植技术研究，在土壤改良、病虫害防治方面有丰富经验。曾主持多项国家级有机农业项目，发表学术论文30余篇。
+                        </div>
+                        <div class="expert-tags">
+                            <span class="expert-tag">有机蔬菜种植</span>
+                            <span class="expert-tag">土壤改良技术</span>
+                            <span class="expert-tag">病虫害防治</span>
+                            <span class="expert-tag">有机认证指导</span>
+                            <span class="expert-tag">农业技术推广</span>
+                        </div>
+                    </div>
+
+                    <!-- 主要成就 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">🏆</div>
+                            主要成就
+                        </div>
+                        <div class="achievement-list">
+                            <div class="achievement-item">
+                                <div class="achievement-icon">📚</div>
+                                <div class="achievement-content">
+                                    <div class="achievement-title">学术成果</div>
+                                    <div class="achievement-desc">发表SCI论文15篇，核心期刊论文20篇，获得国家发明专利3项</div>
+                                </div>
+                            </div>
+                            <div class="achievement-item">
+                                <div class="achievement-icon">🎯</div>
+                                <div class="achievement-content">
+                                    <div class="achievement-title">项目经验</div>
+                                    <div class="achievement-desc">主持国家自然科学基金项目2项，参与国家重点研发计划项目3项</div>
+                                </div>
+                            </div>
+                            <div class="achievement-item">
+                                <div class="achievement-icon">🌱</div>
+                                <div class="achievement-content">
+                                    <div class="achievement-title">技术推广</div>
+                                    <div class="achievement-desc">指导全国50+有机农场，累计推广面积超过10万亩</div>
+                                </div>
+                            </div>
+                            <div class="achievement-item">
+                                <div class="achievement-icon">🏅</div>
+                                <div class="achievement-content">
+                                    <div class="achievement-title">荣誉奖项</div>
+                                    <div class="achievement-desc">获得"全国农业技术推广先进个人"、"有机农业突出贡献奖"等荣誉</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 联系方式 -->
+                    <div class="contact-section">
+                        <div class="section-title">
+                            <div class="section-icon">📞</div>
+                            联系方式
+                        </div>
+                        <div style="font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 15px;">
+                            如需专业指导或技术咨询，欢迎通过以下方式联系专家。
+                        </div>
+                        <div class="contact-buttons">
+                            <button class="contact-btn" onclick="contactExpert('phone')">
+                                📞 电话咨询
+                            </button>
+                            <button class="contact-btn secondary" onclick="contactExpert('message')">
+                                💬 在线咨询
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 底部导航 -->
+                <div class="bottom-nav">
+                    <div class="nav-item">
+                        <div class="nav-icon">🏠</div>
+                        <div>主页</div>
+                    </div>
+                    <div class="nav-item">
+                        <div class="nav-icon">🛒</div>
+                        <div>商城</div>
+                    </div>
+                    <div class="nav-item">
+                        <div class="nav-icon">💬</div>
+                        <div>消息</div>
+                    </div>
+                    <div class="nav-item active">
+                        <div class="nav-icon">👤</div>
+                        <div>我的</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goBack() {
+            window.parent.location.href = 'index.html';
+        }
+
+        function contactExpert(type) {
+            if (type === 'phone') {
+                alert('正在为您接通专家电话...');
+            } else if (type === 'message') {
+                alert('正在为您打开在线咨询...');
+            }
+        }
+    </script>
+</body>
+</html>
+
+

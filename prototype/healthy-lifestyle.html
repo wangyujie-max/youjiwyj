@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健康生活</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        .phone-container {
+            width: 393px;
+            height: 852px;
+            margin: 20px auto;
+            background: #000;
+            border-radius: 40px;
+            padding: 8px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .phone-frame {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+        }
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #f5f5f5;
+            overflow-y: auto;
+            position: relative;
+        }
+        .banner-container {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            overflow: hidden;
+        }
+        .banner-slides {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .banner-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .banner-slide.active {
+            opacity: 1;
+        }
+        .banner-content {
+            text-align: center;
+            color: white;
+        }
+        .banner-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .banner-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .banner-desc {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .banner-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+        .banner-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .banner-dot.active {
+            background: white;
+        }
+        .back-btn {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 14px;
+            color: white;
+            cursor: pointer;
+            z-index: 10;
+        }
+        .content {
+            padding: 20px;
+        }
+        .intro-card {
+            background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid #9c27b0;
+            text-align: center;
+        }
+        .intro-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #9c27b0, #7b1fa2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: white;
+            margin: 0 auto 20px;
+            box-shadow: 0 6px 20px rgba(156, 39, 176, 0.3);
+        }
+        .intro-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .intro-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-icon {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+        }
+        .lifestyle-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .lifestyle-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .lifestyle-card:hover {
+            transform: translateY(-2px);
+        }
+        .lifestyle-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .lifestyle-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .lifestyle-desc {
+            font-size: 12px;
+            color: #666;
+        }
+        .benefit-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        .benefit-icon {
+            width: 40px;
+            height: 40px;
+            background: #e8f5e8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #66bb6a;
+            flex-shrink: 0;
+        }
+        .benefit-content {
+            flex: 1;
+        }
+        .benefit-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 3px;
+        }
+        .benefit-desc {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+        }
+        .tip-card {
+            background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #66bb6a;
+        }
+        .tip-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tip-content {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+        .habit-tracker {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .habit-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        .habit-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .habit-icon {
+            width: 36px;
+            height: 36px;
+            background: #e8f5e8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #66bb6a;
+        }
+        .habit-text {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+        .habit-check {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #ddd;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .habit-check.checked {
+            background: #66bb6a;
+            border-color: #66bb6a;
+        }
+        .habit-check.checked::after {
+            content: '✓';
+            color: white;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            padding: 10px 0;
+        }
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            color: #999;
+            font-size: 12px;
+        }
+        .nav-item.active {
+            color: #66bb6a;
+        }
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <div class="phone-frame">
+            <div class="phone-screen">
+                <!-- 轮播图 -->
+                <div class="banner-container">
+                    <div class="banner-slides">
+                        <div class="banner-slide active">
+                            <div class="banner-content">
+                                <div class="banner-icon">🌱</div>
+                                <div class="banner-title">健康生活</div>
+                                <div class="banner-desc">科学养生，品质生活</div>
+                            </div>
+                        </div>
+                        <div class="banner-slide">
+                            <div class="banner-content">
+                                <div class="banner-icon">🏃</div>
+                                <div class="banner-title">规律运动</div>
+                                <div class="banner-desc">适量运动，强身健体</div>
+                            </div>
+                        </div>
+                        <div class="banner-slide">
+                            <div class="banner-content">
+                                <div class="banner-icon">😊</div>
+                                <div class="banner-title">良好心态</div>
+                                <div class="banner-desc">积极乐观，心理健康</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="banner-dots">
+                        <span class="banner-dot active" onclick="currentSlide(1)"></span>
+                        <span class="banner-dot" onclick="currentSlide(2)"></span>
+                        <span class="banner-dot" onclick="currentSlide(3)"></span>
+                    </div>
+                    <button class="back-btn" onclick="goBack()">← 返回</button>
+                </div>
+
+                <!-- 内容 -->
+                <div class="content">
+
+                    <!-- 健康要素 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">🏥</div>
+                            健康要素
+                        </div>
+                        <div class="lifestyle-grid">
+                            <div class="lifestyle-card">
+                                <div class="lifestyle-icon">🥗</div>
+                                <div class="lifestyle-name">均衡饮食</div>
+                                <div class="lifestyle-desc">营养搭配，有机优先</div>
+                            </div>
+                            <div class="lifestyle-card">
+                                <div class="lifestyle-icon">🏃</div>
+                                <div class="lifestyle-name">规律运动</div>
+                                <div class="lifestyle-desc">适量运动，强身健体</div>
+                            </div>
+                            <div class="lifestyle-card">
+                                <div class="lifestyle-icon">😴</div>
+                                <div class="lifestyle-name">充足睡眠</div>
+                                <div class="lifestyle-desc">7-8小时优质睡眠</div>
+                            </div>
+                            <div class="lifestyle-card">
+                                <div class="lifestyle-icon">😊</div>
+                                <div class="lifestyle-name">良好心态</div>
+                                <div class="lifestyle-desc">积极乐观，心理健康</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 饮食建议 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">🍽️</div>
+                            饮食建议
+                        </div>
+                        <div class="benefit-list">
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🌿</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">选择有机食品</div>
+                                    <div class="benefit-desc">优先选择有机蔬菜、水果和谷物，减少农药残留</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🥗</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">多样化饮食</div>
+                                    <div class="benefit-desc">每天摄入不同颜色的蔬菜水果，确保营养全面</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">💧</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">充足饮水</div>
+                                    <div class="benefit-desc">每天饮用8杯水，保持身体水分平衡</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">⏰</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">规律用餐</div>
+                                    <div class="benefit-desc">定时定量，避免暴饮暴食</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 运动建议 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">🏃</div>
+                            运动建议
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>🚶</span>
+                                有氧运动
+                            </div>
+                            <div class="tip-content">
+                                每周至少150分钟中等强度有氧运动，如快走、游泳、骑自行车等。
+                            </div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>💪</span>
+                                力量训练
+                            </div>
+                            <div class="tip-content">
+                                每周2-3次力量训练，增强肌肉力量和骨密度。
+                            </div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>🧘</span>
+                                柔韧性训练
+                            </div>
+                            <div class="tip-content">
+                                每天进行拉伸运动，提高身体柔韧性和平衡能力。
+                            </div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>🌳</span>
+                                户外活动
+                            </div>
+                            <div class="tip-content">
+                                多进行户外活动，呼吸新鲜空气，享受阳光和自然。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 生活习惯 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">📅</div>
+                            健康习惯
+                        </div>
+                        <div class="habit-tracker">
+                            <div class="habit-item">
+                                <div class="habit-info">
+                                    <div class="habit-icon">🌅</div>
+                                    <div class="habit-text">早起不熬夜</div>
+                                </div>
+                                <div class="habit-check" onclick="toggleHabit(this)"></div>
+                            </div>
+                            <div class="habit-item">
+                                <div class="habit-info">
+                                    <div class="habit-icon">🧼</div>
+                                    <div class="habit-text">勤洗手消毒</div>
+                                </div>
+                                <div class="habit-check" onclick="toggleHabit(this)"></div>
+                            </div>
+                            <div class="habit-item">
+                                <div class="habit-info">
+                                    <div class="habit-icon">📱</div>
+                                    <div class="habit-text">减少屏幕时间</div>
+                                </div>
+                                <div class="habit-check" onclick="toggleHabit(this)"></div>
+                            </div>
+                            <div class="habit-item">
+                                <div class="habit-info">
+                                    <div class="habit-icon">🌿</div>
+                                    <div class="habit-text">多吃蔬菜水果</div>
+                                </div>
+                                <div class="habit-check" onclick="toggleHabit(this)"></div>
+                            </div>
+                            <div class="habit-item">
+                                <div class="habit-info">
+                                    <div class="habit-icon">🚶</div>
+                                    <div class="habit-text">每天步行</div>
+                                </div>
+                                <div class="habit-check" onclick="toggleHabit(this)"></div>
+                            </div>
+                            <div class="habit-item">
+                                <div class="habit-info">
+                                    <div class="habit-icon">😊</div>
+                                    <div class="habit-text">保持好心情</div>
+                                </div>
+                                <div class="habit-check" onclick="toggleHabit(this)"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 心理健康 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">🧠</div>
+                            心理健康
+                        </div>
+                        <div class="benefit-list">
+                            <div class="benefit-item">
+                                <div class="benefit-icon">😊</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">积极心态</div>
+                                    <div class="benefit-desc">保持乐观积极的心态，面对生活中的挑战</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🧘</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">压力管理</div>
+                                    <div class="benefit-desc">学会放松技巧，如冥想、深呼吸等</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">👥</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">社交互动</div>
+                                    <div class="benefit-desc">保持良好的人际关系，多与朋友家人交流</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🎯</div>
+                                <div class="benefit-content">
+                                    <div class="benefit-title">目标设定</div>
+                                    <div class="benefit-desc">设定合理的生活目标，保持前进动力</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 环境健康 -->
+                    <div class="section">
+                        <div class="section-title">
+                            <div class="section-icon">🌍</div>
+                            环境健康
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>🌱</span>
+                                绿色生活
+                            </div>
+                            <div class="tip-content">
+                                选择环保产品，减少塑料使用，支持可持续发展。
+                            </div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>🌬️</span>
+                                空气质量
+                            </div>
+                            <div class="tip-content">
+                                保持室内空气流通，使用空气净化器，种植绿色植物。
+                            </div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>💧</span>
+                                水质安全
+                            </div>
+                            <div class="tip-content">
+                                饮用清洁的水源，使用净水设备，避免污染水源。
+                            </div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-title">
+                                <span>🌞</span>
+                                自然接触
+                            </div>
+                            <div class="tip-content">
+                                多接触自然环境，享受阳光、新鲜空气和绿色植物。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 底部导航 -->
+                <div class="bottom-nav">
+                    <div class="nav-item">
+                        <div class="nav-icon">🏠</div>
+                        <div>主页</div>
+                    </div>
+                    <div class="nav-item">
+                        <div class="nav-icon">🛒</div>
+                        <div>商城</div>
+                    </div>
+                    <div class="nav-item">
+                        <div class="nav-icon">💬</div>
+                        <div>消息</div>
+                    </div>
+                    <div class="nav-item active">
+                        <div class="nav-icon">👤</div>
+                        <div>我的</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goBack() {
+            window.parent.location.href = 'index.html';
+        }
+
+        function toggleHabit(element) {
+            element.classList.toggle('checked');
+        }
+    </script>
+</body>
+</html>
